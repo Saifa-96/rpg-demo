@@ -1,0 +1,90 @@
+// Study, right facing; head and near arm redrawn using the extracted pose. Not a release asset.
+palette colours {
+  rgb_292638 caa #292638
+  rgb_41414a cab #41414a
+  rgb_343344 cac #343344
+  rgb_5a5860 cad #5a5860
+  rgb_97999a cae #97999a
+  rgb_c3c2ad caf #c3c2ad
+  rgb_9b6350 cag #9b6350
+  rgb_e3af7c cah #e3af7c
+  rgb_c68b65 cai #c68b65
+  rgb_54383b caj #54383b
+  rgb_f4cf93 cak #f4cf93
+  rgb_795741 cal #795741
+  rgb_c46141 cam #c46141
+  rgb_e88b4a can #e88b4a
+  rgb_a17c52 cao #a17c52
+  rgb_924438 cap #924438
+  rgb_efe0b2 caq #efe0b2
+  rgb_d9c6a0 car #d9c6a0
+  rgb_42645f cas #42645f
+  rgb_729080 cat #729080
+  rgb_304549 cau #304549
+  rgb_a7a99a cav #a7a99a
+  rgb_c7a56a caw #c7a56a
+  rgb_5b4b43 cax #5b4b43
+  rgb_796451 cay #796451
+}
+
+sprite traveller_right 33x59 palette=colours {
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . caa caa caa caa caa caa . . . . . . . . . .
+  . . . . . . . . . . . . . . caa caa cac cab cac cad cad cab cab caa caa . . . . . . . .
+  . . . . . . . . . . . . . caa cac cab cab cad cad cad cad cab cab cab cac caa . . . . . . .
+  . . . . . . . . . . . . caa cac cab cab cad cad cab cab cab cab cac cac cac cab caa . . . . . .
+  . . . . . . . . . . . cab cab cac cab cab cab cab cab cab cac cac cab cab cab cab caa . . . . . .
+  . . . . . . . . . . . caa cac cab cab cad cad cab cab cac cac cab cab cab cab cac cac caa . . . . .
+  . . . . . . . . . . caa cac cab cab cad cad cad cad cac cac cab cab cac cac cab cab cac caa . . . . .
+  . . . . . . . . . . caa cac cab cad cad cae cae cab cac cac cab cab cac cac cab cai cai caa . . . . .
+  . . . . . . . . . caa cac cac cad cad cae caf cae cac cab cab cab cac cab cab cai cah cah caa . . . . .
+  . . . . . . . . . . caa cac cab cae caf cae cac cac cab cab cac cab cab cai cah cai caj . . . . . .
+  . . . . . . . . . . caa cac cab cae cae cab cac cab cab cac cab cai cag caj caj caj caa . . . . . .
+  . . . . . . . . . . . caa cac cab cab cab cac cab cad cac cai cag cah cah cak caa caj . . . . . .
+  . . . . . . . . . . . caa cac cac cab cab cac cai cah cab cai cai cah cah cai cai cah cai . . . . .
+  . . . . . . . . . . . caa cac cab cab cac cac cag cai cab cai cai cah cah cah cah cak cah . . . . .
+  . . . . . . . . . . . . caa cac cab cab cac cac cah cai cai cag cai cai cah cah cah caj . . . . .
+  . . . . . . . . . . . caa cal cal cal cal cal cac caj cai cai cag cai cai cai cag cai . . . . . .
+  . . . . . . . . . . caa cal cal cal cal cal cal cal caj cai cag cag cai cai cag caj caj . . . . . .
+  . . . . . . . . . . caa cal cal caa caa cal cal caj cam caj caj cag cai cai cah cah caj . . . . . .
+  . . . . . . . . caa caa caa caa cao cao cao cal caj cam cap caj caj cag cai cai cai caj . . . . . . .
+  . . . . . . . caa cal cal cal cao cao cao cao cal cal cap cam can cai cag cag cag caj . . . . . . . .
+  . . . . . . caa caa caj cal cal cao cao cal cal cal caa cap cam can can cam cai cag caj . . . . . . . .
+  . . . . . caa caa caj cal cao cao cal cal caa car caq car car caa cap can cam cam cam cap . . . . . . . .
+  . . . . . caa caj cal cao cao cal cal cao caa caq caq caq car car caa cam car caq cas cap . . . . . . . .
+  . . . . caa caj cal cao cao cao cal cal cao caa caq caq caq car cav caa caq car cau caa caa . . . . . . . .
+  . . . . caa caj cao cao cao cal cal cao caa car caq caq car car caa cat caq cas cau caa cal . . . . . . . .
+  . . . . caa caj cal cal cal cal caj cal caa car caq car car cav caa cat cas cas cau caa cal . . . . . . . .
+  . . . . caa cal cao cao cao cao caj cal caa car car cav car cav caa cat cas cas cau caa cal . . . . . . . .
+  . . . . caa cal cal caw cao cal caj cas caa car cav cav car car caa cas cas cas cau caa cal . . . . . . . .
+  . . . . caa caj cal cao cal cal cal cas caa caq caq car car cav caa cas cas cas cau caa caa . . . . . . . .
+  . . . . caa caj cal cal cal cal cal cal caa car caq caq car cav caa cas cas cas cau caa caa . . . . . . . .
+  . . . . caa caa caj cal cao cal caj cal caa cav cav cav cav cav caa cat cas cat cau caa caa . . . . . . . .
+  . . . . . caa caa caj cal caj cao caa caa caj cag cah cai caj cau cas cat cas cau caa caa cal . . . . . . .
+  . . . . . . caa caa caa caa cao cao cal caa cai cai cag caj cau cas cat cas cas cau caa cal . . . . . . .
+  . . . . . . . . . caa cao cao cal caa cag cai cag caj cau cas cas cas cas cau caa cal . . . . . . .
+  . . . . . . . . . . caa cao cao caa caj cai cai cag caj cau cas cas cau caa caa caa . . . . . . .
+  . . . . . . . . . . . caa caa caa caj cai cai caj caj caw cal cal cau caa caa . . . . . . . .
+  . . . . . . . . . . . . . caa caa caa caj caj caa caa caa caa caa caa . . . . . . . . .
+  . . . . . . . . . . . . . . . . cax cay cao cao cax caa . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . cax cay cay cao cay caa . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . cax cay cao cao cay caa . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . cax cay cao cay cay caa . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . cax cay cao cay cay caa . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . cax cao cay cay caa . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . cax cay cao cay caa caa . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . cax cay cao cal caj caa . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . cax cal cay caj caa caj cao cal . . . . . . . . . .
+  . . . . . . . . . . . . . . . cax cay cay caa caa caj cal caj . . . . . . . . . .
+  . . . . . . . . . . . . . . caa cax cal caj . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . caa cao cal caj . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . caa cax cal cal . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . caa cax cal cao cao caa . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . caa caj caj caj caj caj . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+}
