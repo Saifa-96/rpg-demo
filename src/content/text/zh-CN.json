@@ -1,0 +1,13 @@
+{
+  "labels": {
+    "title": "日光以西", "reel": "01 — 04", "start": "进入公路", "loading": "正在装配路段…", "world": "树下的公路",
+    "find.pocket": "B · 打开随身背包", "approach.bike": "走到树旁的自行车边", "find.pannier": "E · 查看自行车侧包",
+    "find.saddle": "F · 上车", "first.pedal": "按 → 踩下第一脚", "remount": "回到自行车旁，按 F 重新上车", "find.shoulder": "到平坦路肩，按 F 停车下车",
+    "move": "← → 移动", "pocket": "B 随身包", "pannier": "E 侧包", "mount": "F 上车", "dismount": "F 下车",
+    "bag.pocket": "随身背包", "bag.pannier": "自行车左侧包", "item.kerchief": "洗得发白的方巾", "item.wrench": "一把沉甸甸的扳手",
+    "bag.pocket.note": "内袋里只剩贴身的小物件。", "bag.pannier.note": "结实的包底托着修车工具。",
+    "close": "Esc · 合上包", "next": "Enter · 继续", "entry": "路肩 · 小狗抬起了头"
+  },
+  "speakers": { "traveller": "旅人" },
+  "dialogues": { "example.sign": [{ "text": "前方桥面封闭。" }, { "speaker": "traveller", "text": "那就从桥下走。" }] }
+}

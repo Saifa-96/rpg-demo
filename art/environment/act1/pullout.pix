@@ -1,0 +1,156 @@
+sprite pullout 144x30 palette=basinLight {
+  // Flat silt turnout. Thin wedges at either end replace the hard road lip.
+  rect 64,5 76,5 ru
+  rect 52,6 83,6 ru
+  rect 49,7 99,7 ru
+  rect 41,8 102,8 ru
+  rect 35,9 104,9 ru
+  rect 33,10 110,10 ru
+  rect 31,11 116,11 ru
+  rect 29,12 119,12 ru
+  rect 24,13 122,13 ru
+  rect 18,14 125,14 ru
+  rect 13,15 130,15 ru
+  rect 5,16 134,16 ru
+  rect 3,17 139,17 ru
+  rect 7,18 139,18 ru
+  rect 10,19 135,19 ru
+  rect 14,20 129,20 ru
+  rect 19,21 122,21 ru
+  rect 24,22 113,22 ru
+  rect 29,23 41,23 ru
+  rect 57,23 103,23 ru
+  rect 67,24 85,24 ru
+  rect 64,6 77,6 du
+  rect 53,7 90,7 du
+  rect 50,8 100,8 du
+  rect 43,9 103,9 du
+  rect 36,10 106,10 du
+  rect 35,11 111,11 du
+  rect 32,12 116,12 du
+  rect 27,13 119,13 du
+  rect 21,14 122,14 du
+  rect 14,15 126,15 du
+  rect 5,16 131,16 du
+  rect 3,17 136,17 du
+  rect 8,18 115,18 du
+  rect 13,19 111,19 du
+  rect 19,20 70,20 du
+  rect 83,20 100,20 du
+  rect 25,21 32,21 du
+  rect 47,21 61,21 du
+  rect 40,15 51,15 sw
+  rect 37,16 48,16 sw
+  rect 30,17 45,17 sw
+  rect 19,18 40,18 sw
+  rect 24,19 35,19 sw
+  rect 94,14 105,14 tl
+  rect 85,15 104,15 tl
+  rect 84,16 92,16 tl
+  rect 18,16 21,16 gl
+  rect 41,11 45,11 gl
+  rect 54,9 60,9 gl
+  rect 87,9 94,9 gl
+  rect 113,15 115,15 gl
+  rect 61,17 64,17 gl
+  rect 40,19 42,19 gl
+  // Near bank: a broken scarp, flat above, loose stones below.
+  rect 118,18 126,18 cb
+  rect 15,19 19,19 cb
+  rect 50,19 64,19 cb
+  rect 82,19 96,19 cb
+  rect 108,19 128,19 cb
+  rect 18,20 30,20 cb
+  rect 41,20 124,20 cb
+  rect 21,21 116,21 cb
+  rect 34,22 107,22 cb
+  rect 35,23 104,23 cb
+  rect 41,24 100,24 cb
+  rect 65,25 87,25 cb
+  rect 67,26 84,26 cb
+  rect 82,18 95,18 so
+  rect 112,18 128,18 so
+  rect 21,19 28,19 so
+  rect 48,19 123,19 so
+  rect 28,20 114,20 so
+  rect 32,21 104,21 so
+  rect 34,22 99,22 so
+  rect 36,23 41,23 so
+  rect 62,23 84,23 so
+  rect 64,24 81,24 so
+  rect 39,21 45,21 ci
+  rect 59,21 67,21 ci
+  rect 67,23 79,23 ci
+  rect 83,21 86,21 ci
+  rect 101,20 107,20 ci
+  rect 119,19 121,19 ci
+  rect 43,25 46,25 cb
+  rect 67,28 71,28 cb
+  rect 91,26 93,26 cb
+  rect 115,23 118,23 cb
+  rect 45,16 55,16 ru
+  rect 57,15 62,15 ru
+  rect 68,15 70,15 ru
+  rect 75,14 86,14 ru
+  rect 93,13 96,13 ru
+  rect 20,20 21,20 gr
+  pixel 29,20 gr
+  rect 29,19 30,19 gl
+  pixel 22,22 gr
+  rect 24,20 26,20 gr
+  rect 24,19 25,19 gl
+  rect 31,22 33,22 gr
+  pixel 27,20 gr
+  rect 27,19 28,19 gl
+  rect 28,19 29,19 gr
+  rect 27,20 28,20 gr
+  rect 27,19 28,19 gl
+  rect 20,20 22,20 gr
+  rect 26,20 27,20 gr
+  rect 26,19 27,19 gl
+  pixel 46,23 gr
+  rect 51,20 52,20 gr
+  rect 51,19 52,19 gl
+  rect 48,21 49,21 gr
+  pixel 47,21 gr
+  rect 47,20 48,20 gl
+  rect 43,22 45,22 gr
+  rect 50,23 52,23 gr
+  rect 50,22 51,22 gl
+  rect 51,22 52,22 gr
+  pixel 104,20 gr
+  rect 100,21 101,21 gr
+  rect 100,20 101,20 gl
+  rect 102,23 103,23 gr
+  rect 108,20 109,20 gr
+  rect 108,19 109,19 gl
+  rect 103,22 105,22 gr
+  pixel 106,21 gr
+  rect 106,20 107,20 gl
+  pixel 110,22 gr
+  pixel 100,21 gr
+  rect 100,20 101,20 gl
+  rect 99,22 101,22 gr
+  pixel 98,23 gr
+  rect 98,22 99,22 gl
+  pixel 129,17 gr
+  pixel 124,17 gr
+  rect 124,16 125,16 gl
+  pixel 125,18 gr
+  rect 126,17 128,17 gr
+  rect 126,16 127,16 gl
+  pixel 126,20 gr
+  rect 130,20 132,20 gr
+  rect 130,19 131,19 gl
+  rect 129,17 131,17 gr
+  rect 64,8 65,8 gr
+  rect 69,10 70,10 gr
+  rect 69,9 70,9 gl
+  rect 62,9 63,9 gr
+  rect 62,7 64,7 gr
+  rect 62,6 63,6 gl
+  pixel 70,10 gr
+  rect 59,9 60,9 gr
+  rect 59,8 60,8 gl
+  rect 71,9 72,9 gr
+}

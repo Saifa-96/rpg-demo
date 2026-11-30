@@ -1,0 +1,61 @@
+sprite windpump 30x46 palette=basinLight {
+  // Broken wheel and tail vane on a tapering trestle.
+  line 13,11 7,44 rs
+  line 14,12 22,44 rs
+  line 13,13 14,43 cd
+  line 12,19 16,19 rs
+  line 11,25 17,25 rs
+  line 10,33 19,33 rs
+  line 12,19 17,25 ri
+  line 16,20 11,25 ri
+  line 11,26 19,33 ri
+  line 17,26 10,33 ri
+  line 10,34 21,43 rs
+  line 19,34 8,43 rs
+  line 9,12 27,8 cd
+  pixel 28,4 cl
+  rect 25,5 28,5 cl
+  rect 22,6 27,6 cl
+  rect 21,7 27,7 cl
+  rect 22,8 27,8 cl
+  rect 23,9 26,9 cl
+  line 22,8 27,6 ci
+  line 11,10 4,5 rs
+  line 11,10 9,2 rs
+  line 11,10 16,3 rs
+  line 11,10 18,9 rs
+  line 11,10 15,16 rs
+  line 11,10 5,16 rs
+  pixel 4,3 ci
+  rect 3,4 6,4 ci
+  rect 4,5 7,5 ci
+  rect 5,6 8,6 ci
+  rect 6,7 8,7 ci
+  rect 8,8 9,8 ci
+  rect 9,1 11,5 cl
+  rect 10,6 11,6 cl
+  pixel 16,2 ci
+  rect 15,3 17,4 ci
+  rect 14,5 16,5 ci
+  rect 13,6 15,6 ci
+  rect 13,7 14,7 ci
+  pixel 12,8 ci
+  rect 17,8 18,8 cd
+  rect 16,9 19,9 cd
+  rect 15,10 19,10 cd
+  rect 16,11 18,11 cd
+  rect 12,13 14,13 cl
+  rect 13,14 15,14 cl
+  rect 13,15 16,15 cl
+  rect 14,16 16,16 cl
+  pixel 15,17 cl
+  pixel 7,10 cd
+  rect 5,11 7,11 cd
+  rect 4,12 6,12 cd
+  rect 3,13 5,13 cd
+  rect 2,14 4,14 cd
+  rect 10,9 12,11 cd
+  rect 10,9 11,9 ci
+  rect 6,44 9,44 so
+  rect 19,44 23,44 so
+}

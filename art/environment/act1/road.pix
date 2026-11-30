@@ -1,0 +1,66 @@
+sprite road 96x52 palette=basinLight {
+  fill wt
+  rect 0,0 95,3 sw
+  rect 0,4 95,5 so
+  rect 0,6 95,7 du
+  rect 0,37 95,38 ts
+  rect 0,39 95,40 cb
+  rect 0,41 95,51 so
+  // Broken lip and scattered turf.
+  rect 9,4 23,4 so
+  rect 10,5 36,5 so
+  rect 60,6 81,6 du
+  rect 51,7 78,7 du
+  rect 52,8 64,8 du
+  rect 10,36 20,36 wt
+  rect 7,37 48,37 wt
+  rect 16,38 45,38 wt
+  rect 52,35 66,35 ts
+  rect 57,36 85,36 ts
+  rect 62,37 86,37 ts
+  rect 66,39 77,39 so
+  rect 60,40 83,40 so
+  rect 61,41 85,41 so
+  rect 62,42 80,42 so
+  rect 63,43 69,43 so
+  rect 3,44 8,44 sw
+  rect 15,48 23,48 sw
+  rect 36,43 39,43 sw
+  rect 72,47 77,47 sw
+  rect 81,45 83,45 sw
+  rect 49,50 53,50 sw
+  rect 6,50 8,50 cb
+  rect 29,42 36,42 cb
+  rect 42,46 43,46 cb
+  rect 51,44 52,44 cb
+  rect 83,50 86,50 cb
+  rect 4,36 10,36 du
+  rect 25,37 28,37 du
+  rect 46,36 48,36 du
+  rect 81,38 83,38 du
+  // Faded wheel polish, one short crack and flaking tar.
+  rect 11,13 32,13 tl
+  rect 9,14 14,14 tl
+  rect 60,26 84,26 tl
+  rect 54,27 64,27 tl
+  rect 3,24 6,24 tl
+  rect 29,30 33,30 tl
+  rect 43,18 50,18 tl
+  rect 77,12 81,12 tl
+  rect 69,22 70,22 tl
+  line 11,33 21,30 ts
+  line 21,30 27,30 ts
+  line 27,30 32,27 ts
+  line 22,30 21,28 ts
+  // Sun-bleached edge paint, almost worn back to the binder.
+  rect 6,9 14,9 du
+  rect 17,9 20,9 du
+  rect 23,9 24,9 du
+  rect 61,9 65,9 du
+  rect 68,9 80,9 du
+  rect 8,9 10,9 sw
+  rect 73,9 77,9 sw
+  rect 12,34 14,34 du
+  rect 28,30 29,30 du
+  rect 67,16 69,16 du
+}

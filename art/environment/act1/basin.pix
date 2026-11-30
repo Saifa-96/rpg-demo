@@ -1,0 +1,550 @@
+sprite basin 320x134 palette=basinLight {
+  fill sk
+  rect 194,20 212,20 va
+  rect 222,17 251,17 va
+  rect 246,16 259,16 va
+  rect 279,18 287,18 va
+  rect 213,18 230,18 cs
+  rect 230,16 251,16 cs
+  rect 253,15 258,15 cs
+  // Haze, distant folded hills and the tableland. The two end profiles meet.
+  rect 117,54 160,54 ar
+  rect 71,55 172,55 ar
+  rect 42,56 252,56 ar
+  rect 0,57 262,57 ar
+  rect 304,57 319,57 ar
+  rect 0,58 319,79 ar
+  rect 98,63 165,63 va
+  rect 86,64 180,64 va
+  rect 43,65 228,65 va
+  rect 0,66 258,66 va
+  rect 302,66 319,66 va
+  rect 0,67 319,87 va
+  rect 144,76 201,76 hz
+  rect 65,77 247,77 hz
+  rect 52,78 304,78 hz
+  rect 0,79 319,98 hz
+  rect 81,70 91,70 fp
+  rect 78,71 93,71 fp
+  rect 76,72 96,72 fp
+  rect 73,73 98,73 fp
+  rect 69,74 100,74 fp
+  rect 62,75 103,75 fp
+  rect 164,75 174,75 fp
+  rect 56,76 105,76 fp
+  rect 159,76 177,76 fp
+  rect 52,77 113,77 fp
+  rect 144,77 179,77 fp
+  rect 215,77 221,77 fp
+  rect 268,77 278,77 fp
+  rect 49,78 122,78 fp
+  rect 140,78 182,78 fp
+  rect 212,78 231,78 fp
+  rect 263,78 288,78 fp
+  rect 46,79 125,79 fp
+  rect 137,79 184,79 fp
+  rect 209,79 239,79 fp
+  rect 258,79 292,79 fp
+  rect 43,80 128,80 fp
+  rect 133,80 187,80 fp
+  rect 198,80 246,80 fp
+  rect 253,80 295,80 fp
+  rect 40,81 299,81 fp
+  rect 28,82 305,82 fp
+  rect 23,83 314,83 fp
+  rect 0,84 7,84 fp
+  rect 18,84 319,84 fp
+  rect 0,85 319,107 fp
+  rect 80,70 89,70 ff
+  rect 78,71 88,71 ff
+  rect 76,72 87,72 ff
+  rect 74,73 84,73 ff
+  rect 72,74 79,74 ff
+  rect 69,75 78,75 ff
+  rect 64,76 76,76 ff
+  rect 59,77 69,77 ff
+  rect 55,78 67,78 ff
+  rect 50,79 64,79 ff
+  rect 164,75 169,75 ff
+  rect 160,76 168,76 ff
+  rect 152,77 166,77 ff
+  rect 145,78 163,78 ff
+  rect 142,79 158,79 ff
+  rect 139,80 153,80 ff
+  rect 136,81 145,81 ff
+  rect 133,82 136,82 ff
+  rect 154,84 172,84 ri
+  rect 152,85 176,85 ri
+  rect 150,86 180,86 ri
+  rect 136,87 183,87 ri
+  rect 33,88 46,88 ri
+  rect 132,88 187,88 ri
+  rect 214,88 220,88 ri
+  rect 270,88 285,88 ri
+  rect 30,89 50,89 ri
+  rect 129,89 196,89 ri
+  rect 207,89 225,89 ri
+  rect 266,89 289,89 ri
+  rect 28,90 54,90 ri
+  rect 125,90 230,90 ri
+  rect 262,90 293,90 ri
+  rect 13,91 57,91 ri
+  rect 121,91 235,91 ri
+  rect 258,91 297,91 ri
+  rect 4,92 61,92 ri
+  rect 118,92 301,92 ri
+  rect 0,93 70,93 ri
+  rect 109,93 319,93 ri
+  rect 0,94 83,94 ri
+  rect 96,94 319,94 ri
+  rect 0,95 319,108 ri
+  // Eroded caprock: sun face, broken ledges and talus fan.
+  rect 84,70 98,70 cd
+  rect 83,71 98,71 cd
+  rect 69,72 98,72 cd
+  rect 68,73 98,74 cd
+  rect 61,75 98,75 cd
+  rect 61,76 97,76 cd
+  rect 60,77 96,77 cd
+  rect 60,78 95,79 cd
+  rect 58,80 95,80 cd
+  rect 53,81 95,81 cd
+  rect 51,82 95,82 cd
+  rect 50,83 96,83 cd
+  rect 49,84 98,84 cd
+  rect 48,85 100,85 cd
+  rect 47,86 101,86 cd
+  rect 45,87 103,87 cd
+  rect 44,88 105,88 cd
+  rect 42,89 107,89 cd
+  rect 40,90 113,90 cd
+  rect 39,91 119,91 cd
+  rect 36,92 120,92 cd
+  rect 31,93 121,93 cd
+  rect 26,94 124,94 cd
+  rect 23,95 129,95 cd
+  rect 20,96 134,96 cd
+  rect 17,97 138,97 cd
+  rect 14,98 141,98 cd
+  rect 11,99 145,99 cd
+  rect 8,100 148,100 cd
+  rect 84,71 93,71 cl
+  rect 69,72 92,72 cl
+  rect 68,73 91,73 cl
+  rect 68,74 90,74 cl
+  rect 62,75 86,75 cl
+  rect 62,76 82,76 cl
+  rect 61,77 81,79 cl
+  rect 58,80 80,80 cl
+  rect 53,81 79,81 cl
+  rect 51,82 78,82 cl
+  rect 50,83 76,83 cl
+  rect 49,84 74,84 cl
+  rect 48,85 73,85 cl
+  rect 47,86 72,86 cl
+  rect 45,87 71,87 cl
+  rect 44,88 70,88 cl
+  rect 42,89 69,89 cl
+  rect 40,90 65,90 cl
+  rect 39,91 58,91 cl
+  rect 37,92 53,92 cl
+  rect 34,93 52,93 cl
+  rect 31,94 51,94 cl
+  rect 28,95 46,95 cl
+  rect 25,96 38,96 cl
+  rect 22,97 29,97 cl
+  rect 19,98 21,98 cl
+  rect 70,72 83,72 ci
+  rect 69,73 80,73 ci
+  rect 68,74 74,74 ci
+  rect 63,75 69,76 ci
+  rect 62,77 69,77 ci
+  rect 62,78 68,79 ci
+  rect 59,80 67,80 ci
+  rect 54,81 64,81 ci
+  rect 52,82 63,82 ci
+  rect 51,83 62,83 ci
+  rect 50,84 61,84 ci
+  rect 50,85 59,85 ci
+  rect 49,86 54,86 ci
+  rect 48,87 49,87 ci
+  pixel 66,76 cd
+  rect 65,77 66,78 cd
+  pixel 65,79 cd
+  rect 64,80 65,81 cd
+  pixel 64,82 cd
+  rect 74,75 75,75 cd
+  rect 73,76 74,76 cd
+  rect 72,77 73,77 cd
+  pixel 72,78 cd
+  rect 85,79 87,79 cl
+  rect 83,80 86,80 cl
+  rect 82,81 86,81 cl
+  rect 81,82 85,82 cl
+  rect 80,83 86,83 cl
+  rect 80,84 87,84 cl
+  rect 79,85 84,85 cl
+  rect 78,86 83,86 cl
+  rect 77,87 79,87 cl
+  pixel 76,84 ci
+  rect 74,85 75,85 ci
+  rect 72,86 74,86 ci
+  rect 70,87 72,87 ci
+  rect 67,88 70,88 ci
+  rect 65,89 66,89 ci
+  rect 96,87 98,87 cl
+  rect 96,88 101,88 cl
+  rect 95,89 103,89 cl
+  rect 95,90 106,90 cl
+  rect 103,91 108,91 cl
+  pixel 58,87 ci
+  rect 55,88 57,88 ci
+  rect 53,89 56,89 ci
+  rect 51,90 55,90 ci
+  rect 50,91 52,91 ci
+  pixel 49,92 ci
+  rect 72,71 81,71 ci
+  rect 87,69 97,69 ci
+  rect 74,77 78,77 ci
+  rect 58,83 61,83 ci
+  rect 42,91 48,91 ci
+  rect 82,85 85,85 ci
+  rect 102,89 105,89 ci
+  rect 210,81 215,81 cd
+  rect 209,82 215,82 cd
+  rect 209,83 224,83 cd
+  rect 208,84 224,84 cd
+  rect 205,85 224,85 cd
+  rect 203,86 225,86 cd
+  rect 202,87 225,87 cd
+  rect 201,88 225,88 cd
+  rect 201,89 226,89 cd
+  rect 200,90 227,90 cd
+  rect 199,91 228,91 cd
+  rect 193,92 229,92 cd
+  rect 191,93 232,93 cd
+  rect 190,94 235,94 cd
+  rect 188,95 238,95 cd
+  rect 185,96 241,96 cd
+  rect 182,97 245,97 cd
+  rect 179,98 250,98 cd
+  rect 176,99 257,99 cd
+  rect 173,100 263,100 cd
+  rect 210,81 215,81 cl
+  rect 210,82 214,82 cl
+  rect 209,83 213,83 cl
+  rect 209,84 212,84 cl
+  rect 206,85 211,85 cl
+  rect 203,86 209,86 cl
+  rect 202,87 206,87 cl
+  rect 201,88 205,88 cl
+  rect 201,89 204,89 cl
+  rect 200,90 204,90 cl
+  rect 199,91 203,91 cl
+  rect 194,92 202,92 cl
+  rect 192,93 199,93 cl
+  rect 190,94 195,94 cl
+  rect 188,95 192,95 cl
+  rect 186,96 189,96 cl
+  rect 184,97 185,97 cl
+  pixel 182,98 cl
+  rect 209,82 213,82 ci
+  rect 200,90 203,90 ci
+  rect 187,96 192,96 ci
+  // Salt terraces and a dry braided wash.
+  rect 0,100 319,133 sw
+  rect 74,92 91,92 ru
+  rect 70,93 96,93 ru
+  rect 67,94 101,94 ru
+  rect 54,95 105,95 ru
+  rect 49,96 110,96 ru
+  rect 147,96 168,96 ru
+  rect 199,96 218,96 ru
+  rect 241,96 278,96 ru
+  rect 45,97 123,97 ru
+  rect 138,97 177,97 ru
+  rect 188,97 284,97 ru
+  rect 12,98 289,98 ru
+  rect 0,99 319,104 ru
+  rect 220,98 237,98 ci
+  rect 98,99 119,99 ci
+  rect 151,99 181,99 ci
+  rect 204,99 258,99 ci
+  rect 86,100 292,100 ci
+  rect 62,101 295,101 ci
+  rect 42,102 299,102 ci
+  rect 35,103 302,103 ci
+  rect 0,104 319,108 ci
+  rect 107,102 150,102 sl
+  rect 198,102 228,102 sl
+  rect 98,103 146,103 sl
+  rect 176,103 235,103 sl
+  rect 89,104 130,104 sl
+  rect 168,104 210,104 sl
+  rect 67,105 119,105 sl
+  rect 161,105 187,105 sl
+  rect 45,106 182,106 sl
+  rect 34,107 177,107 sl
+  rect 23,108 93,108 sl
+  rect 48,109 82,109 sl
+  rect 198,108 226,108 so
+  rect 189,109 221,109 so
+  rect 273,109 300,109 so
+  rect 141,110 216,110 so
+  rect 267,110 298,110 so
+  rect 134,111 206,111 so
+  rect 261,111 285,111 so
+  rect 127,112 193,112 so
+  rect 255,112 269,112 so
+  rect 83,113 152,113 so
+  rect 231,113 264,113 so
+  rect 70,114 151,114 so
+  rect 205,114 258,114 so
+  rect 59,115 156,115 so
+  rect 192,115 240,115 so
+  rect 50,116 220,116 so
+  rect 0,117 10,117 so
+  rect 41,117 211,117 so
+  rect 0,118 202,118 so
+  rect 0,119 106,119 so
+  rect 0,120 90,120 so
+  rect 0,121 72,121 so
+  rect 0,122 56,122 so
+  rect 0,123 43,123 so
+  rect 140,115 142,115 ci
+  rect 133,116 140,116 ci
+  rect 106,117 137,117 ci
+  rect 97,118 128,118 ci
+  rect 88,119 111,119 ci
+  rect 63,120 95,120 ci
+  rect 53,121 78,121 ci
+  rect 44,122 66,122 ci
+  rect 19,123 59,123 ci
+  rect 0,124 53,124 ci
+  rect 0,125 46,125 ci
+  rect 0,126 31,126 ci
+  rect 292,114 304,114 so
+  rect 280,115 310,115 so
+  rect 275,116 316,116 so
+  rect 271,117 319,118 so
+  rect 275,119 319,119 so
+  rect 271,120 319,120 so
+  rect 260,121 319,121 so
+  rect 254,122 276,122 so
+  rect 303,122 319,122 so
+  rect 252,123 270,123 so
+  rect 314,123 319,123 so
+  rect 250,124 264,124 so
+  rect 289,124 319,124 ci
+  rect 284,125 319,125 ci
+  rect 279,126 291,126 ci
+  rect 307,126 319,126 ci
+  rect 274,127 285,127 ci
+  rect 0,117 0,123 so
+  rect 319,117 319,123 so
+  rect 319,124 319,126 ci
+  // Small salt bars and bunchgrass, in separated groups.
+  rect 7,113 8,113 so
+  rect 8,112 9,112 ru
+  pixel 7,111 ru
+  rect 2,114 5,114 ru
+  rect 12,112 15,112 so
+  rect 17,114 21,114 ru
+  rect 18,113 19,113 ru
+  pixel 17,112 ru
+  rect 21,115 22,115 ru
+  rect 10,113 11,113 ru
+  rect 6,112 11,112 ru
+  rect 7,111 8,111 ru
+  pixel 6,110 ru
+  rect 17,114 21,114 ru
+  rect 61,117 64,117 so
+  rect 62,116 63,116 ru
+  pixel 61,115 ru
+  rect 66,114 67,114 so
+  rect 58,115 63,115 so
+  rect 52,116 55,116 ru
+  rect 53,115 54,115 ru
+  pixel 52,114 ru
+  rect 66,114 68,114 so
+  rect 63,117 64,117 ru
+  rect 48,115 49,115 ru
+  rect 49,114 50,114 ru
+  pixel 48,113 ru
+  rect 63,115 68,115 so
+  rect 55,117 59,117 ru
+  rect 63,116 67,116 ru
+  rect 64,115 65,115 ru
+  pixel 63,114 ru
+  rect 108,111 109,111 so
+  rect 109,110 110,110 ru
+  pixel 108,109 ru
+  rect 102,111 103,111 ru
+  rect 90,109 93,109 so
+  rect 94,109 98,109 so
+  rect 95,108 96,108 ru
+  pixel 94,107 ru
+  rect 105,109 108,109 so
+  rect 111,111 113,111 so
+  rect 185,114 190,114 ru
+  rect 186,113 187,113 ru
+  pixel 185,112 ru
+  rect 167,115 169,115 so
+  rect 188,114 192,114 ru
+  rect 169,113 171,113 ru
+  rect 170,112 171,112 ru
+  pixel 169,111 ru
+  rect 167,113 168,113 ru
+  rect 169,113 172,113 ru
+  rect 176,112 177,112 so
+  rect 177,111 178,111 ru
+  pixel 176,110 ru
+  rect 178,115 183,115 ru
+  rect 220,117 221,117 ru
+  rect 221,116 222,116 ru
+  pixel 220,115 ru
+  rect 212,118 216,118 ru
+  rect 226,117 231,117 ru
+  rect 211,119 216,119 so
+  rect 212,118 213,118 ru
+  pixel 211,117 ru
+  rect 225,116 229,116 ru
+  rect 218,117 221,117 ru
+  rect 210,117 211,117 ru
+  rect 211,116 212,116 ru
+  pixel 210,115 ru
+  rect 209,116 213,116 ru
+  rect 202,119 204,119 ru
+  rect 288,115 291,115 so
+  rect 289,114 290,114 ru
+  pixel 288,113 ru
+  rect 300,114 303,114 so
+  rect 294,114 295,114 ru
+  rect 308,113 310,113 ru
+  rect 309,112 310,112 ru
+  pixel 308,111 ru
+  rect 294,112 299,112 ru
+  rect 311,113 313,113 so
+  rect 30,130 35,130 ru
+  rect 31,129 32,129 ru
+  pixel 30,128 ru
+  rect 17,133 22,133 ru
+  rect 25,130 30,130 so
+  rect 27,130 32,130 ru
+  rect 28,129 29,129 ru
+  pixel 27,128 ru
+  rect 29,133 30,133 ru
+  rect 9,131 12,131 ru
+  rect 6,133 11,133 ru
+  rect 7,132 8,132 ru
+  pixel 6,131 ru
+  rect 18,130 20,130 ru
+  rect 5,130 10,130 ru
+  rect 16,132 19,132 ru
+  rect 17,131 18,131 ru
+  pixel 16,130 ru
+  rect 9,131 13,131 ru
+  rect 17,132 22,132 so
+  rect 25,130 29,130 so
+  rect 26,129 27,129 ru
+  pixel 25,128 ru
+  rect 95,130 97,130 so
+  rect 96,129 97,129 ru
+  pixel 95,128 ru
+  rect 113,129 114,129 ru
+  rect 98,129 101,129 ru
+  rect 103,127 106,127 so
+  rect 104,126 105,126 ru
+  pixel 103,125 ru
+  rect 99,130 100,130 ru
+  rect 90,128 95,128 so
+  rect 96,130 100,130 ru
+  rect 97,129 98,129 ru
+  pixel 96,128 ru
+  rect 114,128 117,128 so
+  rect 113,130 117,130 so
+  rect 112,127 114,127 so
+  rect 113,126 114,126 ru
+  pixel 112,125 ru
+  rect 95,130 98,130 ru
+  rect 91,127 93,127 ru
+  rect 98,127 103,127 so
+  rect 99,126 100,126 ru
+  pixel 98,125 ru
+  rect 95,130 97,130 ru
+  rect 98,127 99,127 ru
+  rect 90,129 92,129 so
+  rect 91,128 92,128 ru
+  pixel 90,127 ru
+  rect 90,127 91,127 ru
+  rect 148,129 150,129 ru
+  rect 149,128 150,128 ru
+  pixel 148,127 ru
+  rect 154,129 158,129 ru
+  rect 172,129 175,129 so
+  rect 158,129 160,129 ru
+  rect 159,128 160,128 ru
+  pixel 158,127 ru
+  rect 163,132 166,132 ru
+  rect 154,129 159,129 ru
+  rect 158,129 161,129 so
+  rect 159,128 160,128 ru
+  pixel 158,127 ru
+  rect 155,129 157,129 ru
+  rect 228,127 230,127 so
+  rect 229,126 230,126 ru
+  pixel 228,125 ru
+  rect 231,126 233,126 ru
+  rect 231,125 234,125 so
+  rect 217,126 219,126 ru
+  rect 218,125 219,125 ru
+  pixel 217,124 ru
+  rect 214,124 218,124 ru
+  rect 231,125 232,125 ru
+  rect 230,124 232,124 ru
+  rect 231,123 232,123 ru
+  pixel 230,122 ru
+  rect 212,125 216,125 ru
+  rect 212,125 215,125 ru
+  rect 230,124 234,124 ru
+  rect 231,123 232,123 ru
+  pixel 230,122 ru
+  rect 214,124 216,124 ru
+  rect 228,127 232,127 ru
+  rect 275,130 279,130 ru
+  rect 276,129 277,129 ru
+  pixel 275,128 ru
+  rect 278,131 281,131 ru
+  rect 290,131 292,131 ru
+  rect 294,130 299,130 ru
+  rect 295,129 296,129 ru
+  pixel 294,128 ru
+  rect 289,129 293,129 so
+  rect 275,129 277,129 ru
+  rect 297,131 298,131 ru
+  rect 298,130 299,130 ru
+  pixel 297,129 ru
+  rect 276,130 277,130 ru
+  rect 284,128 287,128 ru
+  rect 298,128 303,128 ru
+  rect 299,127 300,127 ru
+  pixel 298,126 ru
+  rect 272,129 274,129 so
+  rect 288,131 293,131 so
+  rect 292,128 295,128 ru
+  rect 293,127 294,127 ru
+  pixel 292,126 ru
+  rect 279,130 280,130 so
+  rect 288,131 290,131 ru
+  rect 295,128 296,128 ru
+  rect 296,127 297,127 ru
+  pixel 295,126 ru
+  rect 31,108 42,108 sl
+  rect 90,109 106,109 sl
+  rect 207,107 223,107 sl
+  rect 62,123 67,123 sl
+  rect 189,115 194,115 sl
+  rect 265,111 276,111 sl
+  rect 238,120 241,120 sl
+  rect 31,127 37,127 sl
+}

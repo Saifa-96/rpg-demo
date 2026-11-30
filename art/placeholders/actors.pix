@@ -1,0 +1,186 @@
+// Original blocking silhouettes. The ochre scarf, rolled blanket and green coat
+// are one master; see build.mjs for its placement behind each limb drawing.
+sprite coat 15x18 palette=basinLight {
+ rect 5,1 10,6 pe
+ rect 6,3 11,5 ci
+ pixel 10,3 iv
+ rect 4,0 9,2 bo
+ rect 3,1 11,2 ba
+ rect 5,6 9,8 fu
+ rect 3,7 9,15 ld
+ rect 4,9 9,15 lh
+ rect 2,7 8,8 sw
+ rect 1,8 3,11 pe
+ rect 0,9 3,15 bo
+ rect 0,10 2,13 fu
+ rect 2,14 4,16 bo
+ rect 4,15 9,16 ba
+ pixel 9,15 ds
+}
+sprite stand 28x32 palette=basinLight {
+ rect 10,22 13,28 iv
+ rect 14,22 17,29 ld
+ rect 9,29 13,31 bo
+ rect 14,30 19,31 bo
+ rect 14,14 16,18 le
+ rect 15,18 16,21 ci
+}
+sprite stride 28x32 palette=basinLight {
+ line 12,22 8,27 iv
+ line 13,22 9,27 iv
+ rect 7,27 9,29 iv
+ rect 6,30 10,31 bo
+ line 15,22 19,26 ld
+ line 16,22 20,26 ld
+ rect 19,26 21,28 ld
+ rect 20,29 24,30 bo
+ line 15,14 18,17 le
+ rect 18,17 20,18 ci
+}
+sprite rest 28x32 palette=basinLight {
+ rect 10,16 11,16 ba
+ rect 6,27 17,29 iv
+ rect 14,24 18,28 ld
+ line 18,25 21,30 ld
+ rect 19,30 24,31 bo
+ rect 8,22 14,24 le
+ rect 13,23 16,24 ci
+}
+sprite awake 28x32 palette=basinLight {
+ rect 6,27 17,29 iv
+ rect 14,24 18,28 ld
+ line 18,25 21,30 ld
+ rect 19,30 24,31 bo
+ rect 8,22 14,24 le
+ rect 13,23 16,24 ci
+}
+sprite wipe 28x32 palette=basinLight {
+ rect 7,27 17,29 iv
+ rect 14,24 18,28 ld
+ line 18,25 21,30 ld
+ rect 19,30 24,31 bo
+ line 10,22 15,20 le
+ rect 14,16 16,20 ci
+ rect 11,16 15,17 ck
+}
+sprite satchel 28x32 palette=basinLight {
+ rect 10,22 13,28 iv
+ rect 14,22 17,29 ld
+ rect 9,29 13,31 bo
+ rect 14,30 19,31 bo
+ rect 16,17 21,22 bo
+ rect 16,17 21,18 fu
+ rect 14,15 16,18 le
+ rect 16,16 19,17 ci
+}
+sprite clasp 28x32 palette=basinLight {
+ rect 10,23 13,29 iv
+ rect 14,23 17,29 ld
+ rect 9,30 13,31 bo
+ rect 14,30 19,31 bo
+ line 15,16 19,20 le
+ rect 19,20 22,21 ci
+}
+sprite sigh 28x32 palette=basinLight {
+ rect 10,23 13,29 iv
+ rect 14,23 17,29 ld
+ rect 9,30 13,31 bo
+ rect 14,30 19,31 bo
+ rect 14,16 16,20 le
+ rect 15,20 16,23 ci
+}
+sprite ride 28x32 palette=basinLight {
+ rect 9,17 15,19 iv
+ rect 14,19 16,26 iv
+ rect 14,26 19,27 bo
+ rect 11,17 19,19 le
+ rect 18,19 20,23 ld
+ rect 18,23 23,24 ba
+ line 14,10 18,14 lh
+ rect 18,13 23,14 ci
+}
+sprite pedal 28x32 palette=basinLight {
+ rect 10,17 19,19 iv
+ rect 18,19 20,23 iv
+ rect 17,23 22,24 bo
+ rect 10,17 15,20 le
+ rect 14,20 16,26 ld
+ rect 14,26 19,27 ba
+ line 14,10 18,14 lh
+ rect 18,13 23,14 ci
+}
+sprite bike 40x20 palette=basinLight {
+ rect 6,7 10,7 iv
+ line 3,10 6,7 iv
+ rect 2,11 2,15 iv
+ line 3,16 6,19 iv
+ rect 6,19 10,19 iv
+ line 10,19 13,16 iv
+ rect 14,11 14,15 iv
+ line 10,7 13,10 iv
+ rect 29,7 33,7 iv
+ line 26,10 29,7 iv
+ rect 25,11 25,15 iv
+ line 26,16 29,19 iv
+ rect 29,19 33,19 iv
+ line 33,19 36,16 iv
+ rect 37,11 37,15 iv
+ line 33,7 36,10 iv
+ line 8,8 8,18 ts
+ line 3,13 13,13 ts
+ line 31,8 31,18 ts
+ line 26,13 36,13 ts
+ line 8,13 14,5 le
+ line 14,5 20,14 le
+ line 8,13 20,14 ld
+ line 20,14 27,5 lh
+ line 14,5 27,5 lh
+ line 27,3 31,13 bo
+ rect 25,2 29,3 bo
+ rect 10,3 15,4 ba
+ line 4,3 11,3 bo
+ rect 3,1 12,3 iv
+ rect 4,1 7,2 ri
+ rect 9,1 11,2 sk
+ rect 2,5 10,12 ba
+ rect 3,6 9,10 fu
+ rect 2,5 10,6 pe
+ rect 7,6 7,10 sw
+ pixel 7,8 ck
+}
+sprite dogRest 19x10 palette=basinLight {
+ rect 2,6 12,8 ba
+ rect 4,5 11,8 pe
+ rect 12,7 17,8 du
+ rect 1,8 6,9 bo
+ pixel 17,8 iv
+}
+sprite dogUp 19x10 palette=basinLight {
+ rect 2,5 12,8 ba
+ rect 4,5 11,8 pe
+ rect 11,3 15,7 du
+ rect 11,0 12,3 bo
+ rect 14,1 15,4 ba
+ rect 14,5 17,6 du
+ pixel 14,4 iv
+ pixel 17,5 iv
+ rect 1,8 6,9 bo
+}
+sprite bird 12x8 palette=basinLight {
+ rect 3,4 8,6 iv
+ rect 7,2 9,4 bo
+ pixel 10,3 sw
+ line 3,5 0,3 iv
+ line 5,4 2,1 ld
+}
+sprite birdWing 12x8 palette=basinLight {
+ rect 3,4 8,5 iv
+ rect 7,2 9,4 bo
+ pixel 10,3 sw
+ line 3,5 0,4 iv
+ line 5,4 4,7 ld
+}
+sprite drop 3x4 palette=basinLight {
+ rect 1,0 1,2 ck
+ rect 0,2 2,3 ck
+}

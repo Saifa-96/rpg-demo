@@ -1,0 +1,33 @@
+sprite grass 22x14 palette=basinLight {
+  // Tuft of dry seedheads with a low, cool basal rosette.
+  pixel 8,5 le
+  rect 8,6 9,6 le
+  pixel 3,7 le
+  rect 8,7 10,7 le
+  pixel 14,7 le
+  rect 4,8 5,8 le
+  rect 8,8 11,8 le
+  rect 13,8 14,8 le
+  rect 19,8 20,8 le
+  rect 4,9 6,9 le
+  rect 8,9 14,9 le
+  rect 16,9 19,9 le
+  rect 5,10 18,10 le
+  rect 1,11 16,11 le
+  rect 4,12 14,12 le
+  line 8,11 4,4 lh
+  line 10,11 9,2 lm
+  line 11,10 16,3 le
+  line 14,10 19,6 lm
+  line 7,11 2,8 lm
+  line 10,10 8,6 lg
+  line 11,10 13,6 ll
+  line 13,11 17,8 sw
+  line 5,6 3,3 sw
+  line 9,5 8,1 sw
+  line 15,5 17,1 sw
+  rect 2,3 3,3 ds
+  rect 7,1 8,1 ds
+  rect 17,1 18,1 ds
+  rect 16,3 17,3 ds
+}

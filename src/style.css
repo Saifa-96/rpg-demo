@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font: 15px/1.55 system-ui, sans-serif; color: #eee4c8; background: #262b2e; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; }
+main { width: min(100%, 640px); }
+@media (min-width: 980px) and (min-height: 760px) { main { width: 960px; } }
+header, footer, #hint { padding: .5rem .8rem; }
+header { display: flex; align-items: baseline; gap: 1rem; border-bottom: 2px solid #b89c69; }
+header span, footer, #note { color: #bdbaa9; }
+h1 { margin: 0; font-size: 1.12rem; letter-spacing: .23em; }
+#frame { position: relative; aspect-ratio: 320/186; overflow: hidden; background: #37464a; }
+#world { position: absolute; inset: 0; }
+canvas { display: block; image-rendering: pixelated; }
+#pin { position: absolute; transform: translate(-50%, -110%); font-size: .85rem; background: #282c2ded; padding: .15rem .45rem; border-bottom: 2px solid #d3b87d; }
+#panel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-width: min(82%, 19rem); padding: 1rem 1.35rem; border: 2px solid #b19c71; background: #333937f5; box-shadow: 5px 5px #262a2ac9; }
+#panel[data-kind=pocket] { border-color: #ce9b65; background: #453931f5; }
+#panel[data-kind=pannier] { border-color: #96afb0; }
+h2 { margin: 0; font-size: 1.12rem; } p { margin: .55rem 0; } p:empty { display: none; }
+button { background: #e3cca0; color: #302d29; padding: .4rem .8rem; margin-top: .6rem; border: 0; font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+#hint { min-height: 2.6rem; border-bottom: 1px solid #4d5451; }
+footer { min-height: 2.2rem; font-size: .85rem; }
