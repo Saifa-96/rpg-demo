@@ -29,4 +29,4 @@
 - 制作或修改场景像素美术、图块或相关光照前，制作者先读[场景制作技能](.agents/skills/pixel-scene-production/SKILL.md)和适用分镜。技能中关于原创出图的步骤适用于后续替换阶段。独立审核员只看审图技能和本轮图片，分镜要求由制作者写入图外题注。纯玩法逻辑或文案任务按其自身范围执行。
 - 实现 Phaser 功能时按子系统查 `node_modules/phaser/skills/<主题>/SKILL.md`，使用锁定引擎版本的 API。场景加载、移动和受光优先使用引擎提供的能力，遇到版本差异时用同版类型、源码和最小实渲核实。[Phaser 项目用法](docs/phaser-workflow.md)
 - 游戏加载的地表、摆件、角色、车辆、房间数据和声音统一归入 `art/`。获批的可编辑母版与对应定稿一起维护。游戏、打包和项目素材合成只依赖项目内的正式路径。[素材目录与来源](art/README.md)
-- 根目录 `local-review/` 是本机 playground，`art/local-review/` 收纳审稿截图、对照与配套脚本，`.local-references/` 是只读原始参考库。这三个目录均由 Git 忽略。参考像素用于内部试玩，公开发行使用可分发素材。
+- 根目录 `local-review/` 是本机 playground，所有调研笔记、审稿截图、对照拼图和配套脚本统一放在这里。`art/` 只存项目使用的正式素材与制作母版。`.local-references/` 是只读原始参考库。Git 忽略根目录的 `local-review/` 和 `.local-references/`。参考像素用于内部试玩，公开发行使用可分发素材。

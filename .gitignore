@@ -9,4 +9,3 @@ __pycache__/
 # Read-only references and the local playground (including archived drafts).
 /.local-references/
 /local-review/
-/art/local-review/

@@ -15,7 +15,7 @@ pnpm dev
 
 - `src/main.ts` 在开发服务器中载入 `src/baseline.ts`。Phaser Loader 读取本机环境清单、地表和各层物件；Arcade Physics 处理脚部移动、场景占地和车轮碰撞。
 - 当前试玩的房间、摆件、动作与声音均在 [art](../art/README.md)。修改主角分镜时，编辑 `art/actors/traveller/story/body-layers.pix` 和记录颈点、时长的 `poses.json`，再运行 `python3 tools/build_traveller_story.py`。
-- 用 Finder 打开 `local-review/林缘实景/` 查看历史对照图。当前分组截图和录屏核验在 `art/local-review/第一幕/遇狗到换房/`。
+- 用 Finder 打开 `local-review/林缘实景/` 查看历史对照图。当前分组截图和录屏核验在 `local-review/第一幕/遇狗到换房/`。
 - `pnpm build:demo` 构建内部可玩版至 `dist-demo/`，可由静态服务器直接托管。正式发布命令 `pnpm build` 单独生成 `dist/`，保留参考像素的发布边界。
 
 - 林缘研究的审稿截图保存在本机 `local-review/林缘/`，包括 `林缘-1x.png`、`灰盒.png` 与 `可走范围.png`。[林缘审稿记录](../local-review/林缘/本机审稿.md) 与[旧路弯首屏](../local-review/旧稿/截图/road-bend.png)保留了当时使用的素材和镜头，供复查。
