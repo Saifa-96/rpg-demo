@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite'
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, mode }) => ({
   appType: 'mpa',
   publicDir: false,
-  define: { __LOCAL_BASELINE__: command === 'serve' },
+  build: { assetsInlineLimit: 0 },
+  define: { __PLAYABLE_DEMO__: command === 'serve' || mode === 'demo' },
 }))

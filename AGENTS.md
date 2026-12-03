@@ -18,7 +18,7 @@
 
 随身包动作复用对应朝向的 D 站姿和鞋底锚。编辑 `art/actors/traveller/pocket/` 下的袖手、背包与衣身补底 PIX，再运行 `python3 tools/build_traveller_pack.py` 合成四向图条。核对首帧与同向站姿逐像素一致，并检查各帧的脸、颈肩和手包遮挡。打盹、起身、擦脸及人车动作以同一站姿提取头部，按整数颈点和前臂遮挡合成。修改站姿脸型或剧情姿势后运行 `python3 tools/build_traveller_story.py`，并按方向并排核对全部动作帧。
 
-- **已有主角和自行车是比例尺。** 直接加载现有 PNG，配套 `.pix` 是编辑母版。主角用 `traveller/road_traveller_face_arm_v3.png`（33 × 59，鞋底锚 16,54）及同名 `.pix`。自行车用 `bicycle/side-mount-left.png` 或 `side-mount-right.png`（50 × 37，轮底锚 25,35），母版为 `touring-bicycle-side-mounts.pix`。左侧包与右侧太阳能装置分别使用对应侧视图。基础试玩采用第四轮 D「松发」的脸型和颈肩站姿，四向动画与可编辑源稿存放在 `art/actors/traveller/`。制作人物时将同向 John 原帧与角色在 1× 下对齐鞋底，按头发、脸、衣袖和背包分别核对连续色块与轮廓。保留 V3 的身形、配色和脚点，整数倍放大仅用于检查散点。设定图里的风势属于当时的镜头。常态下领巾在喉前打结，短尾沿衬衫门襟下垂，走停时结跟随衣领。[本机人车母版目录](local-review/角色研究/林缘人车/)
+- **已有主角和自行车是比例尺。** 直接加载现有 PNG，配套 `.pix` 是编辑母版。主角比例参照 `art/actors/traveller/design/road_traveller_face_arm_v3.png`（33 × 59，鞋底锚 16,54）及同名 `.pix`。自行车用 `bicycle/side-mount-left.png` 或 `side-mount-right.png`（50 × 37，轮底锚 25,35），母版为 `touring-bicycle-side-mounts.pix`。左侧包与右侧太阳能装置分别使用对应侧视图。基础试玩采用第四轮 D「松发」的脸型和颈肩站姿，四向动画与可编辑源稿存放在 `art/actors/traveller/`。制作人物时将同向 John 原帧与角色在 1× 下对齐鞋底，按头发、脸、衣袖和背包分别核对连续色块与轮廓。保留 V3 的身形、配色和脚点，整数倍放大仅用于检查散点。设定图里的风势属于当时的镜头。常态下领巾在喉前打结，短尾沿衬衫门襟下垂，走停时结跟随衣领。[主角母版](art/actors/traveller/) · [自行车母版](art/vehicles/bicycle/)
 - **环境从对应原作房间取材。** 选与分镜匹配的房间，用实际地块、独立物件、图集裁片和房间摆位搭建。整屏截图用于核对构图、明暗、色块疏密和前后遮挡。用截图对照时认准原作格，例如村口四格图左上是游戏截图，其余是本地研究合成。记录哪些位置来自房间数据、哪些为试玩走位调整。[村口拆层对照](local-review/村口拆层/00-拆层对照.png)
 - **光照以接收面验收。** 保留原色已有的亮面与暗部；把接触影、跨物体投影和法线受光分别核对。门梁或树冠的影边经过草地时，检查影内地面和可见草叶能否一起变暗。先用相同机位切换该道投影，再判断要调整影形、材质还是环境光。单张截图中尚未查明来源的亮斑保留为待验证项。[受光与投影技能](.agents/skills/pixel-lighting-shadows/SKILL.md) · [村口核验案例](.agents/skills/pixel-lighting-shadows/references/village-lighting.md)
 
@@ -28,4 +28,5 @@
 - 风格评审交同一裁口的原作参考和 Phaser 整屏实渲，标明原生尺寸、Finder 目录和 PNG 文件名。先看人车比例、路面纵深、立面与落影，再用局部放大检查像素边缘。用户认可的整屏保留作后续逐件替换的对照。
 - 制作或修改场景像素美术、图块或相关光照前，制作者先读[场景制作技能](.agents/skills/pixel-scene-production/SKILL.md)和适用分镜。技能中关于原创出图的步骤适用于后续替换阶段。独立审核员只看审图技能和本轮图片，分镜要求由制作者写入图外题注。纯玩法逻辑或文案任务按其自身范围执行。
 - 实现 Phaser 功能时按子系统查 `node_modules/phaser/skills/<主题>/SKILL.md`，使用锁定引擎版本的 API。场景加载、移动和受光优先使用引擎提供的能力，遇到版本差异时用同版类型、源码和最小实渲核实。[Phaser 项目用法](docs/phaser-workflow.md)
-- `.local-references/` 是只读原始参考库。使用原作素材的可玩基准仅供本地审稿，根目录的本地试验区与项目素材目录 `art/` 同级。当前试玩从根目录 `local-review/` 加载本机研究素材。新生成的对照图、独立审图材料与调研报告统一放在 `art/local-review/`，临时文件放 `/tmp`。参考库与本地审稿目录均由 Git 忽略。正式发布入口只依赖可分发素材；项目原创素材放在 `art/actors/`、`art/scenes/`，概念设计放在 `art/concepts/`。
+- 游戏加载的地表、摆件、角色、车辆、房间数据和声音统一归入 `art/`。获批的可编辑母版与对应定稿一起维护。游戏、打包和项目素材合成只依赖项目内的正式路径。[素材目录与来源](art/README.md)
+- 根目录 `local-review/` 是本机 playground，`art/local-review/` 收纳审稿截图、对照与配套脚本，`.local-references/` 是只读原始参考库。这三个目录均由 Git 忽略。参考像素用于内部试玩，公开发行使用可分发素材。

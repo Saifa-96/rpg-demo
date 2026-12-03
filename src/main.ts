@@ -1,7 +1,7 @@
-declare const __LOCAL_BASELINE__: boolean
+declare const __PLAYABLE_DEMO__: boolean
 
-if (__LOCAL_BASELINE__) {
+if (__PLAYABLE_DEMO__) {
   void import('./baseline')
 } else {
-  document.querySelector('main')!.textContent = '林缘风格基准仅供本机审稿。请在项目目录运行 pnpm dev。'
+  document.querySelector('main')!.textContent = '林缘试玩含参考素材，仅供内部审稿。运行 pnpm dev 开始试玩，或使用 pnpm build:demo 生成静态试玩。'
 }

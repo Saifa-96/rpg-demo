@@ -1,0 +1,779 @@
+{
+  "ground": "ground.png",
+  "shade": "shade.png",
+  "props": [
+    {
+      "texture": "object-11b2e4ad86ccde.png",
+      "name": "OB_Tree_GreenBlue_42",
+      "x": 394,
+      "y": 10,
+      "anchorX": 25,
+      "anchorY": 10
+    },
+    {
+      "texture": "object-1363363b0d22f3.png",
+      "name": "OB_Tree_Little_02",
+      "x": 469,
+      "y": 15,
+      "anchorX": 10,
+      "anchorY": 15
+    },
+    {
+      "texture": "object-810134aadd161f.png",
+      "name": "OB_Tree_GreenBlue_19",
+      "x": 41,
+      "y": 15,
+      "anchorX": 26,
+      "anchorY": 15
+    },
+    {
+      "texture": "object-8ef77bb98c4794.png",
+      "name": "OB_Tree_GreenBlue_43",
+      "x": 413,
+      "y": 27,
+      "anchorX": 25,
+      "anchorY": 27
+    },
+    {
+      "texture": "object-fb265052a23a33.png",
+      "name": "OB_Tree_GreenBlue_33",
+      "x": 8,
+      "y": 34,
+      "anchorX": 8,
+      "anchorY": 34
+    },
+    {
+      "texture": "object-b2ff89610f5e06.png",
+      "name": "TreeLeaves.B",
+      "x": 486,
+      "y": 35,
+      "anchorX": 0,
+      "anchorY": 35
+    },
+    {
+      "texture": "object-21fda00758b049.png",
+      "name": "OB_Tree_GreenBlue_15",
+      "x": 500,
+      "y": 43,
+      "anchorX": 26,
+      "anchorY": 43
+    },
+    {
+      "texture": "object-03dbd06f1bd3dd.png",
+      "name": "Pole",
+      "x": 430,
+      "y": 64,
+      "anchorX": 0,
+      "anchorY": 64
+    },
+    {
+      "texture": "object-dcb062dc932776.png",
+      "name": "OB_Tree_GreenBlue_44",
+      "x": -21,
+      "y": 66,
+      "anchorX": -21,
+      "anchorY": 66
+    },
+    {
+      "texture": "object-559e5b33044561.png",
+      "name": "TreeLeaves.C",
+      "x": 509,
+      "y": 72,
+      "anchorX": 0,
+      "anchorY": 70
+    },
+    {
+      "texture": "object-3fc12803540bc5.png",
+      "name": "OB_Tree_DryYellow_03",
+      "x": 389,
+      "y": 83,
+      "anchorX": 26,
+      "anchorY": 83
+    },
+    {
+      "texture": "object-7cb196c087f051.png",
+      "name": "OB_Tree_GreenBlue_51",
+      "x": 512,
+      "y": 92,
+      "anchorX": 25,
+      "anchorY": 92
+    },
+    {
+      "texture": "object-e9c286259ef673.png",
+      "name": "OB_Tree_GreenBlue_97",
+      "x": 432,
+      "y": 99,
+      "anchorX": 26,
+      "anchorY": 99
+    },
+    {
+      "texture": "object-82f5dce4f8973c.png",
+      "name": "OB_Tree_Green_27",
+      "x": 37,
+      "y": 104,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-18ee078799b504.png",
+      "name": "OB_BigTreeTrunk_01",
+      "x": 111,
+      "y": 105,
+      "anchorX": 34,
+      "anchorY": 94
+    },
+    {
+      "texture": "object-8c83839ed34589.png",
+      "name": "OB_Tree_DryYellow_11",
+      "x": -3,
+      "y": 106,
+      "anchorX": -3,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-3360b60ff81eeb.png",
+      "name": "OB_Tree_Green_31",
+      "x": 325,
+      "y": 112,
+      "anchorX": 25,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-86b37074db3425.png",
+      "name": "WoodPost.A",
+      "x": 431,
+      "y": 117,
+      "anchorX": 0,
+      "anchorY": 13
+    },
+    {
+      "texture": "object-949207d9236322.png",
+      "name": "OB_Tree_DryYellow_02",
+      "x": 479,
+      "y": 120,
+      "anchorX": 26,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-80082588214903.png",
+      "name": "OB_Tree_DryYellow_01",
+      "x": 169,
+      "y": 122,
+      "anchorX": 26,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-2c24da23af9f58.png",
+      "name": "OB_Tree_Green_46",
+      "x": 215,
+      "y": 127,
+      "anchorX": 26,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-bc2a3cff973506.png",
+      "name": "OB_Tree_GreenBlue_29",
+      "x": 537,
+      "y": 130,
+      "anchorX": 26,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-0a9fade1d8b7a1.png",
+      "name": "OB_Tree_Green_48",
+      "x": 408,
+      "y": 132,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-a8d9521736fb60.png",
+      "name": "OB_Tree_GreenBlue_34",
+      "x": 366,
+      "y": 133,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-92206b89d6979a.png",
+      "name": "OB_Tree_Green_44",
+      "x": 253,
+      "y": 136,
+      "anchorX": 25,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-00b8c8d1a6e825.png",
+      "name": "OB_Tree_GreenBlue_91",
+      "x": -28,
+      "y": 142,
+      "anchorX": -28,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-7b01ba9d97bf52.png",
+      "name": "OB_Tree_GreenBlue_94",
+      "x": 324,
+      "y": 143,
+      "anchorX": 26,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-16eb8218461836.png",
+      "name": "OB_Tree_GreenBlue_96",
+      "x": 286,
+      "y": 149,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-e34821cf0edc31.png",
+      "name": "OB_Tree_GreenBlue_93",
+      "x": 237,
+      "y": 149,
+      "anchorX": 26,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-2959af12745224.png",
+      "name": "WoodPost.C",
+      "x": 342,
+      "y": 150,
+      "anchorX": 0,
+      "anchorY": 21
+    },
+    {
+      "texture": "object-92e48bfa5ae5bb.png",
+      "name": "OB_Tree_Green_41",
+      "x": 146,
+      "y": 150,
+      "anchorX": 25,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-12e30f72538e92.png",
+      "name": "OB_Tree_GreenBlue_32",
+      "x": 102,
+      "y": 151,
+      "anchorX": 26,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-9f596c51f2710a.png",
+      "name": "OB_DestroyableTruckWhole_01",
+      "x": 427,
+      "y": 162,
+      "anchorX": 58,
+      "anchorY": 54
+    },
+    {
+      "texture": "object-e3999ce7ed4168.png",
+      "name": "OB_Tree_Green_19",
+      "x": 198,
+      "y": 164,
+      "anchorX": 26,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-c2f9667c2c6376.png",
+      "name": "OB_Tree_DryYellow",
+      "x": 264,
+      "y": 167,
+      "anchorX": 26,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-8d627e64a79c5a.png",
+      "name": "OB_Tree_Green_47",
+      "x": 309,
+      "y": 169,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-63c81d9ac46189.png",
+      "name": "OB_Tree_GreenBlue_48",
+      "x": 27,
+      "y": 169,
+      "anchorX": 26,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-d42d8f7b04fb59.png",
+      "name": "OB_BigTree_A_09",
+      "x": 572,
+      "y": 170,
+      "anchorX": 85,
+      "anchorY": 170
+    },
+    {
+      "texture": "object-747bc24f230c2c.png",
+      "name": "OB_Tree_Green_21",
+      "x": 510,
+      "y": 173,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-546e8081c61e05.png",
+      "name": "OB_Tree_Green_24",
+      "x": 122,
+      "y": 182,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-31a0a6d015c7e6.png",
+      "name": "OB_Tree_Green_17",
+      "x": -4,
+      "y": 184,
+      "anchorX": -4,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-a0a14f2f5b6e20.png",
+      "name": "Campfire",
+      "x": 325,
+      "y": 185,
+      "anchorX": 0,
+      "anchorY": 36
+    },
+    {
+      "texture": "object-78fdd56f75b8fa.png",
+      "name": "OB_Tree_GreenBlue_49",
+      "x": 45,
+      "y": 185,
+      "anchorX": 26,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-cb9aca6af4b04e.png",
+      "name": "OB_Tree_GreenBlue_40",
+      "x": 166,
+      "y": 188,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-49c85b4ef8129b.png",
+      "name": "WoodPost.A",
+      "x": 407,
+      "y": 190,
+      "anchorX": 0,
+      "anchorY": 13
+    },
+    {
+      "texture": "object-776ae2132a16a6.png",
+      "name": "LogC",
+      "x": 445,
+      "y": 195,
+      "anchorX": 0,
+      "anchorY": 18
+    },
+    {
+      "texture": "object-49c85b4ef8129b.png",
+      "name": "WoodPost.A",
+      "x": 368,
+      "y": 196,
+      "anchorX": 0,
+      "anchorY": 13
+    },
+    {
+      "texture": "object-d3d5244b76f28c.png",
+      "name": "Leaf",
+      "x": 250,
+      "y": 200,
+      "anchorX": 0,
+      "anchorY": 21
+    },
+    {
+      "texture": "object-b755706fe56972.png",
+      "name": "OB_Tree_GreenBlue_31",
+      "x": 90,
+      "y": 315,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-5ddea5b85a5ff2.png",
+      "name": "OB_Tree_Green_22",
+      "x": 25,
+      "y": 327,
+      "anchorX": 25,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-5ddea5b85a5ff2.png",
+      "name": "OB_Tree_Green_28",
+      "x": 159,
+      "y": 327,
+      "anchorX": 25,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-4867c8925919fc.png",
+      "name": "OB_Tree_Green_05",
+      "x": 520,
+      "y": 332,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-ddb6ee289d7911.png",
+      "name": "OB_Tree_Green_16",
+      "x": 128,
+      "y": 339,
+      "anchorX": 25,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-f47c8ba7aef3bb.png",
+      "name": "OB_Tree_GreenBlue_52",
+      "x": -9,
+      "y": 340,
+      "anchorX": -9,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-27afd383ef9344.png",
+      "name": "OB_Tree_GreenBlue_25",
+      "x": 63,
+      "y": 341,
+      "anchorX": 26,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-74cc2f4077be2a.png",
+      "name": "TreeNormal.Little",
+      "x": 460,
+      "y": 343,
+      "anchorX": 0,
+      "anchorY": 31
+    },
+    {
+      "texture": "object-eae0280a24130c.png",
+      "name": "OB_Tree_Green_26",
+      "x": 439,
+      "y": 343,
+      "anchorX": 26,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-593d2be0adab5a.png",
+      "name": "TreeNormal.TrunkBroken",
+      "x": 371,
+      "y": 344,
+      "anchorX": 0,
+      "anchorY": 36
+    },
+    {
+      "texture": "object-4d3c01dfe0fd34.png",
+      "name": "TreeLeaves.B",
+      "x": 499,
+      "y": 346,
+      "anchorX": 0,
+      "anchorY": 70
+    },
+    {
+      "texture": "object-818880fa26ad6c.png",
+      "name": "OB_Tree_GreenBlue_38",
+      "x": 483,
+      "y": 353,
+      "anchorX": 26,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-d7a0166cddd7bd.png",
+      "name": "OB_Tree_GreenBlue_45",
+      "x": 320,
+      "y": 371,
+      "anchorX": 25,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-f30932d52e3e38.png",
+      "name": "OB_Tree_GreenBlue_30",
+      "x": 408,
+      "y": 376,
+      "anchorX": 26,
+      "anchorY": 102
+    },
+    {
+      "texture": "object-6c8ad402a2f5e4.png",
+      "name": "OB_Tree_Green_30",
+      "x": 352,
+      "y": 387,
+      "anchorX": 25,
+      "anchorY": 103
+    },
+    {
+      "texture": "object-7f7b1c7fe3211c.png",
+      "name": "OB_Tree_GreenBlue_37",
+      "x": 448,
+      "y": 388,
+      "anchorX": 26,
+      "anchorY": 102
+    }
+  ],
+  "blockers": [
+    {
+      "x": 384,
+      "y": 4,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 463,
+      "y": 11,
+      "width": 12,
+      "height": 7
+    },
+    {
+      "x": 31,
+      "y": 9,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 403,
+      "y": 21,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 0,
+      "y": 28,
+      "width": 18,
+      "height": 11
+    },
+    {
+      "x": 490,
+      "y": 37,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 379,
+      "y": 77,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 502,
+      "y": 86,
+      "width": 10,
+      "height": 11
+    },
+    {
+      "x": 422,
+      "y": 93,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 27,
+      "y": 98,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 85,
+      "y": 88,
+      "width": 52,
+      "height": 31
+    },
+    {
+      "x": 0,
+      "y": 100,
+      "width": 7,
+      "height": 11
+    },
+    {
+      "x": 315,
+      "y": 106,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 469,
+      "y": 114,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 159,
+      "y": 116,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 205,
+      "y": 121,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 398,
+      "y": 126,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 356,
+      "y": 127,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 243,
+      "y": 130,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 314,
+      "y": 137,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 276,
+      "y": 143,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 227,
+      "y": 143,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 136,
+      "y": 144,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 92,
+      "y": 145,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 375,
+      "y": 154,
+      "width": 107,
+      "height": 16
+    },
+    {
+      "x": 188,
+      "y": 158,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 254,
+      "y": 161,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 299,
+      "y": 163,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 17,
+      "y": 163,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 500,
+      "y": 167,
+      "width": 12,
+      "height": 11
+    },
+    {
+      "x": 112,
+      "y": 176,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 0,
+      "y": 178,
+      "width": 6,
+      "height": 11
+    },
+    {
+      "x": 335,
+      "y": 180,
+      "width": 21,
+      "height": 5
+    },
+    {
+      "x": 35,
+      "y": 179,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 156,
+      "y": 182,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 452,
+      "y": 190,
+      "width": 29,
+      "height": 5
+    },
+    {
+      "x": 80,
+      "y": 309,
+      "width": 20,
+      "height": 11
+    },
+    {
+      "x": 464,
+      "y": 315,
+      "width": 14,
+      "height": 5
+    },
+    {
+      "x": 376,
+      "y": 315,
+      "width": 17,
+      "height": 5
+    }
+  ],
+  "spawn": {
+    "x": 148,
+    "y": 218
+  },
+  "bike": {
+    "x": 196,
+    "y": 213
+  },
+  "room": "Forest_01",
+  "worldCrop": {
+    "left": 79,
+    "topYPlusZ": 302
+  },
+  "dayShadowInstances": [
+    "VI_ShadowCommon_70",
+    "VI_ShadowCommon_68",
+    "VI_ShadowCommon_61",
+    "VI_ShadowCommon_63",
+    "VI_ShadowCommon_62",
+    "VI_ShadowCommon_64",
+    "VI_ShadowCommon_16",
+    "VI_ShadowCommon_66",
+    "VI_ShadowCommon_67",
+    "VI_ShadowCommon_65"
+  ]
+}

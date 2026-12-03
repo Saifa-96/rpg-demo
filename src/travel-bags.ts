@@ -1,4 +1,4 @@
-import road from './forest-road.json' with { type: 'json' }
+import road from '../art/scenes/forest/road.json' with { type: 'json' }
 
 export type Bag = 'pocket' | 'pannier'
 export type Item = 'kerchief' | 'wrench'

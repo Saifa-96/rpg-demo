@@ -7,6 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "check": "tsc --noEmit",
+    "build:demo": "pnpm check && vite build --mode demo --outDir dist-demo",
     "build": "pnpm check && vite build"
   },
   "keywords": [],

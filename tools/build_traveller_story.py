@@ -16,7 +16,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / 'art/actors/traveller'
 STORY = ART / 'story'
-BIKES = ROOT / 'local-review/角色研究/林缘人车/bicycle'
+BIKES = ROOT / 'art/vehicles/bicycle'
 CELL = (96, 80)
 
 

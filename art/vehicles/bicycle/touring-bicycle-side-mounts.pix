@@ -1,0 +1,117 @@
+// Reference study derived from red-bicycle-cutout.pix. Only surface colours and the rear luggage are altered.
+palette bike {
+  rgb_36383b paa #36383b
+  rgb_40282b pab #40282b
+  rgb_c4be98 pac #c4be98
+  rgb_a44e26 pad #a44e26
+  rgb_312b25 pae #312b25
+  rgb_21223d paf #21223d
+  rgb_414346 pag #414346
+  rgb_b1524b pah #b1524b
+  rgb_515264 pai #515264
+  rgb_674239 paj #674239
+  rgb_e7684d pak #e7684d
+  rgb_9a9eac pal #9a9eac
+  rgb_6e6e6e pam #6e6e6e
+  rgb_4c3147 pan #4c3147
+  rgb_595c64 pao #595c64
+  rgb_d99137 pap #d99137
+  rgb_2c2a2a paq #2c2a2a
+  rgb_416663 par #416663
+  rgb_77a598 pas #77a598
+  rgb_34454b pat #34454b
+  rgb_80523d pau #80523d
+  rgb_354862 pav #354862
+  rgb_668298 paw #668298
+  rgb_424631 pax #424631
+  rgb_726f47 pay #726f47
+  rgb_b09c62 paz #b09c62
+  rgb_785637 pba #785637
+  rgb_c7a56a pbb #c7a56a
+  rgb_353338 pbc #353338
+  panel_cobalt cobalt #416694
+  panel_daylight daylight #9fbcca
+  fabric_sun ochre #d6af6b
+}
+
+// Cargo revision only: rear pannier in foreground; photovoltaic cassette on the far rail.
+// LEFT: near soft bag. RIGHT: near right battery box with PV cells on its outer wall.
+sprite left 50x37 palette=bike {
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . paa paa paa . . pab pab pab . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . paa paa pac pac pac paa paa pau pau pau pae . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . paa pac pac paf paf paf pac pac pau pau pau pae . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . paa pac pac paf . . . paf pae pae pae pae pae . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . paf pac pac paf . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . paf pac pac paf . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . paf pac pac paf . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . paf pac pac paf . . . . paa paa paa . pab pab pab . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . paf pac pac paf paf paa paa pac pac pac paa pau pau pau pae . . . pab pab pab pab pab . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . paf paf pac pac pac pac pac paf paf paf pac pau pau pau pae . pab pab pau pau pau pau pau pab . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . paf paf paf paf paf paf . . . paf paf pae pae pae pab pau pau pau pau pau pau pau pau pab . . . . . . . . . . . . . .
+  . . . . . . . . . . . . paf paf . . . . . . . . . . . . pab pau pau pau pau pau pau pau pau pab . . . . . . . . . . . . . .
+  . . . . . . . . . . . . paf paf . . . . . . . . . . . . pab pab pau pau pau pau pau pau pau paf . . . . . . . . . . . . . .
+  . . . . . . . . . . . paa paf paf paf paf paf . . . . . . . . . paf pab pab pab pau pau pau pab pab paf . . . . . . . . . . . . . .
+  . . . . . . . . . . paa pac pac paf paf paf paf paf paf . . . . . . . . paf paf pab pab pat pat pat paf . . . . . . . . . . . . . . .
+  . . . . . . . . . . paf paf pag pac pac paf par par par paf . . . . . . . . . paf paf paf pai paf . . . . . . . . . . . . . . . .
+  . . . . . . . . . . paf pai pai pag paf paf paf pat par par pat . . . . . . . . paf paf pai pac pam paf paf paf paf paf paf paf paf paf . . . . . . .
+  . . . . . . . . pat pat pat paf paf pai pai paf paf paf pat par par pat . . . . . . paf par paf paf paf pab paz paz ochre ochre ochre paz paz paz pab paf . . . . . .
+  . . . . . . pat pat pas pas pal paf paf paj paf paj pac pac pac pam par par pat . . . . . paf par paf paf paz ochre ochre ochre paz paz paz paz paz pay pay pab paf . . . . .
+  . . . . pat pat par pas pas pas pal paf paf par paf par pan paf paf paf pat par par pat . . . paf par paf paf ochre paz paz paz paz paz paz paz paz paz pay pay pab paf paf . . . .
+  . . . pat par par par par paf paf paf paf paf par paf par par pan . . . pat par par paf paf paf paf par paf paf paz paz pab paz paz paz paz paz pab paz pax pax pab paf paf . . . .
+  . . . pat par par paf paf paf paf paf paf par paf paf paj par par pan . . . pat par par par paf par paf paf paf pay paz pba paz paz paz paz paz pba pax pay pay pab paf paf . . . .
+  . . . paf paf paf paf paf paf paf paf paf par paf paf paf paj pam pam pan . . . paf par par paf par paf paf paf pax pax pba pax pax pax pax pay pba pax pay pay pab paf paf . . . .
+  . . . . paf paf paf paf paf paf paf paf paf paf paf paf paf pam pam pan . . paf par paj paf par paf paf paf paf pay paz pac pbb pay pay pay pay pac pbb pay pay pab paf paf pan . . .
+  . . . . paf pag paf paf paf paf paf pac pac paf paf paf paf paj par paf . paf par paj paf pac pac paf paf paf paf pay pay pab pba pay pay pay paz pab pba pax pax pab paf paf pan . . .
+  . . . . paf pag paf . pag paf pac paf paf pac paf pag . paf par paf . paf par paf pac paf paf pac paj paj paf pay pay paz pay pay pay pay paz pay pax pax pax pab paf paj paf . . .
+  . . . . paf pam paf . pac paf pai paf paf pai paf pac . paf paj paf . paf paj paf pai paf paf pai paj paj paf paf pay paz pay pay pay paz pay pay pax pax pab paf paj paf . . . .
+  . . . . paf pam paf . pac pag paf pai pai paf pag pac . paf paf paq . . paf paj paf pai pai paf paj paj paf paf pay pay pay paz pay pay pay pax pax pax pab paf paf paf . . . .
+  . . . . paq pag paf . . pac pag paf paf pag pac . . paf pag paq . . . paf paf paf paf paf paf paf paq pam paf pab pay pay pay pay pay pax pax pax pab paf pag paq . . . .
+  . . . . paq pag paf pag . . pac pac pac pac . . pag paf pag paq . . . . . paf paf . . . paq pag paf paf paf pab pab pab pab pab pab paf paf paf pag paq . . . .
+  . . . . . paq pag paf paf pag . . . . pag paf paf pag paq . . . . . . paf paf . . . . paq pag paf paf pag . . . . pag paf paf pag paq . . . . .
+  . . . . . . paq pag pag paf paf paf paf paf paf pag pag paq . . . . . . paf paf paf paf . . . . paq pag pag paf paf paf paf paf paf pag pag paq . . . . . .
+  . . . . . . . paq paq pag pag pag pag pag pag paq paq . . . . . . paq pai pai pai paq . . . . . paq paq pag pag pag pag pag pag paq paq . . . . . . .
+  . . . . . . . . . paq paq paq paq paq paq . . . . . . . . paq paq paq paq . . . . . . . . paq paq paq paq paq paq . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+}
+
+sprite right 50x37 palette=bike {
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . pab pab pab . . paa paa paa . . . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . pae pau pau pau paa paa pac pac pac paa paa . . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . pae pau pau pau pac pac paf paf paf pac pac paa . . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . pae pae pae pae pae paf . . . paf pac pac paa . . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . paf pac pac paf . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . paf pac pac paf . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . paf pac pac paf . . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . pab pab pab . paa paa paa . . . . paf pac pac paf . . . . . . . . . .
+  . . . . . . . . . . . . . . . . pab pab pab pab pab . . . pae pau pau pau paa pac pac pac paa paa paf paf pac pac paf . . . . . . . . . . .
+  . . . . . . . . . . . . . . . pab pau pau pau pau pau pab pab . pae pau pau pau pac paf paf paf pac pac pac pac pac paf paf . . . . . . . . . . .
+  . . . . . . . . . . . . . . pab pau pau pau pau pau pau pau pau pab pae pae pae paf paf . . . paf paf paf paf paf paf . . . . . . . . . . . .
+  . . . . . . . . . . . . . . pab pau pau pau pau pau pau pau pau pab . . . . . . . . . . . . paf paf . . . . . . . . . . . .
+  . . . . . . . . . . . . . . paf pau pau pau pau pau pau pau pab pab . . . . . . . . . . . . paf paf . . . . . . . . . . . .
+  . . . . . . . . . . . . . . paf pab pab pau pau pau pab pab pab paf . . . . . . . . . paf paf paf paf paf paa . . . . . . . . . . .
+  . . . . . . . . paf pab pab paf paf paf paf paf pat pat pat pab pab paf paf . . . . . . . . paf paf paf paf paf paf pac pac paa . . . . . . . . . .
+  . . . . . . . paf pab paz paz ochre ochre ochre pay pab paf pai paf paf paf . . . . . . . . . paf par par par paf pac pac pag paf paf . . . . . . . . . .
+  . . . . . . paf paz ochre ochre pag paf pag paz pay paz paf pac pai paf paf . . . . . . . . pat par par pat paf paf paf pag pai pai paf . . . . . . . . . .
+  . . . . . paf paf pag pag paf pam pam pam pag pag paf pam paf paf paf par paf . . . . . . pat par par pat paf paf paf pai pai paf paf pat pat pat . . . . . . . .
+  . . . . . paf pay paz paj paf pag paf paf paf paf paf pag paf . paf par paf . . . . . pat par par pam pac pac pac paj paf paj paf paf pal pas pas pat pat . . . . . .
+  . . . . . paf pay pan paf pam pac pam pam pam pam pam pam paf paf paf paf par paf . . . pat par par pat paf paf paf pan par paf par paf paf pal pas pas pas par pat pat . . . .
+  . . . . . paf pan par paf pam cobalt cobalt daylight pav cobalt cobalt pag paf paj paf paf par paf paf paf paf par par pat . . . pan par par paf par paf paf paf paf paf par par par par pat . . .
+  . . . . . pan pam pam paf pam cobalt cobalt daylight pav cobalt cobalt pag paf paf paf paf paf par paf par par par pat . . . pan par par paj paf paf par paf paf paf paf paf paf par par pat . . .
+  . . . . pan paf pam pam paf pam daylight daylight daylight daylight daylight daylight pag paf paf paj paf paf par paf par par paf . . . pan pam pam paj paf paf paf par paf paf paf paf paf paf paf paf paf . . .
+  . . . pan pap paf par paf paf pam cobalt cobalt daylight pav cobalt cobalt pag paf paj paj paf paf paf par paf paj par paf . . pan pam pam paf paf paf paf paf paf paf paf paf paf paf paf paf . . . .
+  . . . pan pap pan paj paf paf pam cobalt cobalt daylight pav cobalt cobalt pag paf paf paj paf paf paf pac pac paf paj par paf . paf par paj paf paf paf paf pac pac paf paf paf paf paf pag paf . . . .
+  . . . paf paj par paf paf paf pam daylight daylight daylight daylight daylight daylight pag paf pag paf paj paj pac paf paf pac paf par paf . paf par paf . pag paf pac paf paf pac paf pag . paf pag paf . . . .
+  . . . . paf paj paf . paf pag pag pag pag pag pag pag paf paf pam paf paj paj pai paf paf pai paf paj paf . paf paj paf . pac paf pai paf paf pai paf pac . paf pam paf . . . .
+  . . . . paf paf paf . paf pag pav pac pac pav pag pag paf paf pam paf paj paj paf pai pai paf paj paf . . paq paf paf . pac pag paf pai pai paf pag pac . paf pam paf . . . .
+  . . . . paq pag paf . . paf paf paf pag paf paf paf paf paf pam paq paf paf paf paf paf paf paf . . . paq pag paf . . pac pag paf paf pag pac . . paf pag paq . . . .
+  . . . . paq pag paf pag . . pac pac paf pac . . paf paf pag paq . . . paf paf . . . . . paq pag paf pag . . pac pac pac pac . . pag paf pag paq . . . .
+  . . . . . paq pag paf paf pag . . . paf paf paf paf pag paq . . . . paf paf . . . . . . paq pag paf paf pag . . . . pag paf paf pag paq . . . . .
+  . . . . . . paq pag pag paf paf paf paf paf paf pag pag paq . . . . paf paf paf paf . . . . . . paq pag pag paf paf paf paf paf paf pag pag paq . . . . . .
+  . . . . . . . paq paq pag pag pag pag pag pag paq paq . . . . . paq pai pai pai paq . . . . . . paq paq pag pag pag pag pag pag paq paq . . . . . . .
+  . . . . . . . . . paq paq paq paq paq paq . . . . . . . . paq paq paq paq . . . . . . . . paq paq paq paq paq paq . . . . . . . . .
+  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+}

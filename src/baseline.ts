@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
-import { actDirectory, FirstAct, loadAct, type Facing } from './first-act'
+import { artUrl } from './art'
+import { FirstAct, loadAct, type Facing } from './first-act'
 import { WorldSession } from './world-session'
 import { RoadEncounter, loadEncounter } from './road-encounter'
 import { RoomDirector } from './room-director'
@@ -29,9 +30,6 @@ interface Room {
   bike: Point
 }
 
-const baselineDirectory = '/local-review/林缘实景/'
-const masters = '/local-review/角色研究/林缘人车/'
-const movement = '/art/actors/traveller/'
 const status = document.querySelector<HTMLElement>('#status')!
 
 class ForestReview extends Phaser.Scene {
@@ -59,17 +57,17 @@ class ForestReview extends Phaser.Scene {
     this.missing.clear()
     this.load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, this.onLoadError, this)
     if (!this.textures.exists('rider')) {
-      this.load.spritesheet('rider', movement + 'traveller.png', { frameWidth: 33, frameHeight: 59 })
-      this.load.json('traveller-clips', movement + 'traveller.json')
-      this.load.image('player-shadow', baselineDirectory + 'player-shadow.png')
+      this.load.spritesheet('rider', artUrl('actors/traveller/traveller.png'), { frameWidth: 33, frameHeight: 59 })
+      this.load.json('traveller-clips', artUrl('actors/traveller/traveller.json'))
+      this.load.image('player-shadow', artUrl('actors/traveller/player-shadow.png'))
       const side = this.options.get('bike') === 'right' ? 'right' : 'left'
       this.world.bike.right = side === 'right'
-      this.load.image('cycle', masters + 'bicycle/side-mount-' + side + '.png')
+      this.load.image('cycle', artUrl('vehicles/bicycle/side-mount-' + side + '.png'))
     }
     if (this.storyMode && !this.textures.exists('traveller-pack')) { loadAct(this); loadEncounter(this) }
 
     // Neighbouring rooms are small. Warm both before play so a match cut needs no loading frame.
-    const directories = this.storyMode ? { camp: actDirectory, road: actDirectory + '下一间/' } : { road: baselineDirectory }
+    const directories = this.storyMode ? { camp: 'camp', road: 'west-entry' } : { road: 'clearing' }
     for (const [id, directory] of Object.entries(directories)) {
       const key = 'room-' + id
       const loadImages = (room: Room) => {
@@ -77,13 +75,15 @@ class ForestReview extends Phaser.Scene {
         if (room.shade) names.add(room.shade)
         for (const name of names) {
           const texture = id + '/' + name
-          if (!this.textures.exists(texture)) this.load.image(texture, directory + name)
+          if (this.textures.exists(texture)) continue
+          const folder = name === room.ground || name === room.shade ? directory : 'props'
+          this.load.image(texture, artUrl(`scenes/forest/${folder}/${name}`))
         }
       }
       if (this.cache.json.exists(key)) loadImages(this.cache.json.get(key))
       else {
         this.load.once('filecomplete-json-' + key, (_key: string, _type: string, data: Room) => loadImages(data))
-        this.load.json(key, directory + 'scene.json')
+        this.load.json(key, artUrl('scenes/forest/' + directory + '/scene.json'))
       }
     }
   }
@@ -96,7 +96,7 @@ class ForestReview extends Phaser.Scene {
     this.load.off(Phaser.Loader.Events.FILE_LOAD_ERROR, this.onLoadError, this)
     if (this.missing.size || !this.cache.json.exists('room-road') || (this.storyMode && !this.cache.json.exists('room-camp'))) {
       this.player = undefined
-      status.textContent = '本机审稿素材未载入。请核对林缘实景和人车母版目录：' + [...this.missing].join('、')
+      status.textContent = '场景素材载入失败：' + [...this.missing].join('、')
       return
     }
 

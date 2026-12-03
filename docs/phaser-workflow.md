@@ -14,7 +14,7 @@
 
 ## 当前工程怎么做
 
-1. **初始化。** 现有项目用 `pnpm dev` 通过 Vite 启动。需要独立新项目时，官方脚手架为 `pnpm create @phaserjs/game@latest`，可选 Vite 和 TypeScript。创建一个 `Phaser.Game`，配置渲染器、画布大小、缩放和 Scene。像素小样可用 `pixelArt: true`，按原生像素与整数倍复核。路肩试玩用 `Phaser.AUTO` 选择渲染器，在一个 Scene 内启用 Arcade Physics。本机开发入口加载这套参考场景，生产构建仅包含发布说明页。[安装与官方模板](https://docs.phaser.io/phaser/getting-started/installation)
+1. **初始化。** 现有项目用 `pnpm dev` 通过 Vite 启动。需要独立新项目时，官方脚手架为 `pnpm create @phaserjs/game@latest`，可选 Vite 和 TypeScript。创建一个 `Phaser.Game`，配置渲染器、画布大小、缩放和 Scene。像素小样可用 `pixelArt: true`，按原生像素与整数倍复核。路肩试玩用 `Phaser.AUTO` 选择渲染器，在一个 Scene 内启用 Arcade Physics。开发入口与内部静态试玩（`pnpm build:demo`）从 `art/` 加载场景。正式发布构建保留参考像素的隔离边界。[安装与官方模板](https://docs.phaser.io/phaser/getting-started/installation)
 2. **场景与资源。** 在 `Scene.preload()` 用 Loader 排队加载实际要用的资源，在 `create()` 里按 key 创建物件、配置碰撞并绑定按键，在 `update()` 里把输入方向归一化后设置物理体速度，由 Arcade Physics 推进一步。多个实例可共用同一纹理。加载失败时先查 `loaderror` 的 key 和浏览器 Network，再查实际纹理尺寸、frame 是否正确。Vite 管理的素材可将导入所得的 URL 传给 Loader。[官方场景技能](https://github.com/phaserjs/phaser/tree/v4.2.1/skills/scenes) · [官方加载技能](https://github.com/phaserjs/phaser/tree/v4.2.1/skills/loading-assets)
 3. **确认实际渲染路径。** `pnpm check` 验证类型，`pnpm test` 验证项目行为，`pnpm build` 验证打包；画面须在浏览器里复核。运行时看 `Phaser.VERSION` 和 `game.renderer.type`。内审时切到对应试样，检查控制台及固定镜头下的有灯、无灯结果。版本敏感的问题，以 `node_modules/phaser/types/phaser.d.ts`、`node_modules/phaser/src/` 里的对应实现和同版实渲为准。[官方渲染指南](https://phaser.io/tutorials/phaser-4-rendering-concepts)
 

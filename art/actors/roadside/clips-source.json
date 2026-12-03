@@ -1,0 +1,101 @@
+{
+  "dog-rest": {
+    "frameWidth": 64,
+    "frameHeight": 48,
+    "frames": 4,
+    "origin": [
+      32,
+      36
+    ],
+    "frameRate": 5,
+    "source": "DogJohn.msprite z:sleeping"
+  },
+  "dog-up": {
+    "frameWidth": 64,
+    "frameHeight": 48,
+    "frames": 4,
+    "origin": [
+      32,
+      36
+    ],
+    "frameRate": 5,
+    "source": "DogJohn.msprite all:idle"
+  },
+  "sparrow": {
+    "frameWidth": 48,
+    "frameHeight": 48,
+    "frames": 9,
+    "origin": [
+      24,
+      24
+    ],
+    "frameRate": 16,
+    "source": "Sparrow.msprite all:fly"
+  },
+  "dog-walk-left": {
+    "frameWidth": 64,
+    "frameHeight": 48,
+    "frames": 6,
+    "origin": [
+      32,
+      36
+    ],
+    "frameRate": 6,
+    "source": "DogJohn.msprite #8194，上半身原色，短步足端逐帧调整"
+  },
+  "dog-run-right": {
+    "frameWidth": 64,
+    "frameHeight": 48,
+    "frames": 6,
+    "origin": [
+      32,
+      36
+    ],
+    "frameRate": 11.627906976744185,
+    "source": "DogJohn.msprite all:run，8204–8209，原作每帧86ms，以画布中心水平镜像"
+  },
+  "dog-feed": {
+    "frameWidth": 64,
+    "frameHeight": 48,
+    "frames": 4,
+    "origin": [
+      32,
+      36
+    ],
+    "frameRate": 5,
+    "source": "DogJohn.msprite #8194，原脚位固定，低头动作、毛色与背斑按本分镜适配"
+  },
+  "stray-feed-umber": {
+    "frameWidth": 64,
+    "frameHeight": 48,
+    "frames": 4,
+    "origin": [
+      32,
+      36
+    ],
+    "frameRate": 5,
+    "source": "DogJohn.msprite #8194，原脚位固定，低头动作、毛色与背斑按本分镜适配"
+  },
+  "stray-feed-slate": {
+    "frameWidth": 64,
+    "frameHeight": 48,
+    "frames": 4,
+    "origin": [
+      32,
+      36
+    ],
+    "frameRate": 5,
+    "source": "DogJohn.msprite #8194，原脚位固定，低头动作、毛色与背斑按本分镜适配"
+  },
+  "roadside-body": {
+    "frameWidth": 80,
+    "frameHeight": 48,
+    "frames": 1,
+    "origin": [
+      40,
+      36
+    ],
+    "frameRate": 0,
+    "source": "npc_john.msprite E:recline #8993，横卧轮廓，衣色、近侧下垂袖口和手作本场适配"
+  }
+}

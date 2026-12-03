@@ -14,11 +14,17 @@ pnpm dev
 打开终端打印的本机地址后，按 Enter 进入第一幕。方向键或 WASD 控制走路和骑车，B 打开随身包，E 在车旁打开侧包，Esc 关闭，F 上下车。镜头以 512 × 320 取景，跟随主角从营地驶入下一间林地。骑近路中央的小狗，移动和包具操作即交给演出；进入新房后可继续骑行或返回。普通对白用 Enter 或空格继续，短喊自动消退。跨房流程与原作研究见[世界、房间和角色控制](./world-and-rooms.md)。单屏美术对照使用 `?view=forest`，2× 切焦试验使用 `?camera=study`。环境采用《风来之国》房间素材。主角加载 `art/actors/traveller/` 下 D「松发」的四向站立和步行图。角色脚下使用从原作 John 平地贴花采出的 1× 影形。松键后，角色朝刚才行走的方向站定。自行车默认显示左侧包，`?bike=right` 显示右侧车图。
 
 - `src/main.ts` 在开发服务器中载入 `src/baseline.ts`。Phaser Loader 读取本机环境清单、地表和各层物件；Arcade Physics 处理脚部移动、场景占地和车轮碰撞。
-- 第一幕使用 `local-review/第一幕/` 里的扩展地面、碎石和临时动物图条，以及 `art/actors/traveller/story/` 的剧情动作图条。`body-layers.pix` 中每列是一个姿势，三行依次是远侧肢体、衣身与腿、近侧手臂。`poses.json` 记录颈点和时长；更换头部后用 `python3 tools/build_traveller_story.py` 重新合成。重建本机扩展素材时运行 `python3 local-review/第一幕/生成.py`。
-- 用 Finder 打开 `local-review/林缘实景/`，看 `试玩-1x.png`、`试玩-2x.png` 和 `整屏对照.png`。房间数据和美术裁片保留在本机，制作、替换与取样依据以该目录的生成资料为准。
-- `pnpm check` 做类型检查，`pnpm test` 核验发布边界与已安装的审稿资源。`pnpm build` 只生成发布说明页。当前试玩从 `pnpm dev` 进入。
+- 当前试玩的房间、摆件、动作与声音均在 [art](../art/README.md)。修改主角分镜时，编辑 `art/actors/traveller/story/body-layers.pix` 和记录颈点、时长的 `poses.json`，再运行 `python3 tools/build_traveller_story.py`。
+- 用 Finder 打开 `local-review/林缘实景/` 查看历史对照图。当前分组截图和录屏核验在 `art/local-review/第一幕/遇狗到换房/`。
+- `pnpm build:demo` 构建内部可玩版至 `dist-demo/`，可由静态服务器直接托管。正式发布命令 `pnpm build` 单独生成 `dist/`，保留参考像素的发布边界。
 
 - 林缘研究的审稿截图保存在本机 `local-review/林缘/`，包括 `林缘-1x.png`、`灰盒.png` 与 `可走范围.png`。[林缘审稿记录](../local-review/林缘/本机审稿.md) 与[旧路弯首屏](../local-review/旧稿/截图/road-bend.png)保留了当时使用的素材和镜头，供复查。
+
+### 更新服务器试玩
+
+将改动推送到 GitHub 的 `main` 后，运行 `ssh bot rpg-demo-deploy`。服务器在 `/srv/rpg-demo/repository` 快进拉取，按锁文件安装依赖并运行 `pnpm build:demo`。构建成功后才将站点 `current` 切换到该提交的静态目录。服务只读该目录，更新无须重启。服务器首次配置的 Node 版本是 26.13.1，pnpm 版本由 package.json 锁定。
+
+当前内部站点在服务器的 `127.0.0.1:18765`。在本机运行 `ssh -N -L 15173:127.0.0.1:18765 bot` 后，浏览器打开 `http://127.0.0.1:15173/`。
 
 ## 三个工具，各管一件事
 
@@ -42,7 +48,7 @@ pixel-dsl build sprite.pix -o edited.png --scale 1
 
 生成的网格每格对应一个像素，保留画布、调色板取样和透明度。脚锚、方向、帧序和时长来自对应的动作清单，需要与图片一起保存。重复转换会保留相同输出，遇到内容不同的已有 PIX 会停下，显式传入 `--force` 可以覆盖。16 位通道和多帧 APNG 会报错。
 
-在 Finder 中打开 `local-review/角色研究/John参考/`，用 `动作导览.html` 查原作动作，用 `四向原帧.pix` 查看对好脚点的站姿和步行。项目角色在相邻的 `主角动作/` 中，`traveller.pix` 是可编辑图集，`traveller.json` 记录动作和帧时长，`John与主角-动作对照.gif` 可同步看两人的步态。树下与自行车分镜见 `主角分镜/02-人车动作演示.gif`，对应的逐动作 PIX 在 `主角分镜/动作/`。
+在 Finder 中打开 `local-review/角色研究/John参考/`，用 `动作导览.html` 查原作动作，用 `四向原帧.pix` 查看对好脚点的站姿和步行。项目角色在 `art/actors/traveller/` 中，`traveller.pix` 是可编辑图集，`traveller.json` 记录动作和帧时长。`local-review/角色研究/主角动作/John与主角-动作对照.gif` 是早期步态对照；树下与骑车分镜的现行可编辑图层位于 `art/actors/traveller/story/`。
 
 ## 美术制作与审批
 
@@ -92,7 +98,7 @@ pixel-dsl build sprite.pix -o edited.png --scale 1
 
 ### 2．Agent 做 1× 灰盒，用户先审地面关系
 
-1. 在现有 **512×320 原生像素**上以 1 px 为格，不在放大图描线。林缘旧稿把行人 V3（33×59，脚锚 `(16,54)`）和侧置车（50×37，接地锚 `(25,35)`）原尺寸摆进去，拿鞋底和轮胎量路宽，不拿头顶量碰撞。这两张母版位于本机 `local-review/角色研究/林缘人车/`，本轮直接使用对应的 PNG。
+1. 在现有 **512×320 原生像素**上以 1 px 为格，不在放大图描线。林缘旧稿把行人 V3（33×59，脚锚 `(16,54)`）和侧置车（50×37，接地锚 `(25,35)`）原尺寸摆进去，拿鞋底和轮胎量路宽，不拿头顶量碰撞。这两张母版位于 `art/actors/traveller/design/` 和 `art/vehicles/bicycle/`，本轮直接使用对应的 PNG。
 2. 用三块灰画**树下路肩**：可走路面、草台顶面、朝镜头的路沿立面。标屏幕右为 +x、下为 +y；沿路朝远处走是地面位移，不是跳高。先让顶面有纵深、路沿有连续下缘、树干立在根脚上；关掉纹理和投影仍应一眼看出哪块是面、哪条是坎。
 3. 旧路弯样板的素材在 `local-review/旧稿/road-bend/`。该版由四段 `road-0…3` 按 128 px 接续；路肩叠草簇和 `chalk-bank`，`oak-shadow` 落在地上，`wind-oak` 锚在树根。树、人、车以**接地点 y** 排前后，y 大的后画；树冠若须始终压前景才另切一层。人物绕树、车时只测脚与树根/车轮占地，树冠的透明轮廓和地上阴影都不挡路。该版草台是景片，不因画出立面就自动变成碰撞墙。
 4. 用户只审一处：人在树前、树后和车旁的 1× 对比。若鞋像悬空、草台像地毯或树冠把整条路都挡成禁区，退回改锚、灰面或占地；不靠调灯补救。

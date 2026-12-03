@@ -1,10 +1,9 @@
 import Phaser from 'phaser'
+import { artUrl } from './art'
 import poses from '../art/actors/traveller/story/poses.json'
 import { RoomCamera } from './room-camera'
 import { onParkingShoulder, type TravelBags, type Bag, type Item } from './travel-bags'
 
-export const actDirectory = '/local-review/第一幕/'
-const storyArt = '/art/actors/traveller/story/'
 const packDirections = ['right', 'down', 'left', 'up'] as const
 export type Facing = typeof packDirections[number]
 const storyClips = Object.entries(poses.clips)
@@ -12,19 +11,19 @@ const bikeActions = new Set(storyClips.filter(([, clip]) => clip.bike).map(([nam
 const sounds = ['leaves', 'wings', 'stomach', 'breath', 'chain']
 
 export function loadAct(scene: Phaser.Scene) {
-  scene.load.spritesheet('traveller-pack', '/art/actors/traveller/pocket/pack.png', { frameWidth: 33, frameHeight: 59 })
+  scene.load.spritesheet('traveller-pack', artUrl('actors/traveller/pocket/pack.png'), { frameWidth: 33, frameHeight: 59 })
   for (const [name, clip] of storyClips) {
     const cell = { frameWidth: 96, frameHeight: 80 }
-    scene.load.spritesheet(name, storyArt + name + '.png', cell)
-    if (clip.bike) scene.load.spritesheet(name + '-right', storyArt + name + '-right.png', cell)
+    scene.load.spritesheet(name, artUrl('actors/traveller/story/' + name + '.png'), cell)
+    if (clip.bike) scene.load.spritesheet(name + '-right', artUrl('actors/traveller/story/' + name + '-right.png'), cell)
   }
-  scene.load.spritesheet('sparrow', actDirectory + 'sparrow.png', { frameWidth: 48, frameHeight: 48 })
+  scene.load.spritesheet('sparrow', artUrl('actors/roadside/sparrow.png'), { frameWidth: 48, frameHeight: 48 })
   for (const name of ['dog-rest', 'dog-up']) {
-    scene.load.spritesheet(name, actDirectory + name + '.png', { frameWidth: 64, frameHeight: 48 })
+    scene.load.spritesheet(name, artUrl('actors/roadside/' + name + '.png'), { frameWidth: 64, frameHeight: 48 })
   }
-  scene.load.image('cycle-right', '/local-review/角色研究/林缘人车/bicycle/side-mount-right.png')
-  scene.load.image('cycle-left', '/local-review/角色研究/林缘人车/bicycle/side-mount-left.png')
-  for (const name of sounds) scene.load.audio(name, actDirectory + name + '.wav')
+  scene.load.image('cycle-right', artUrl('vehicles/bicycle/side-mount-right.png'))
+  scene.load.image('cycle-left', artUrl('vehicles/bicycle/side-mount-left.png'))
+  for (const name of sounds) scene.load.audio(name, artUrl('audio/forest/' + name + '.wav'))
 }
 
 export interface ActTravel {

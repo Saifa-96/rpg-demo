@@ -3,16 +3,17 @@ import type { FirstAct } from './first-act'
 import type { RoomCamera } from './room-camera'
 import type { RoomDirector } from './room-director'
 
-const folder = '/local-review/第一幕/同行/'
+import { artUrl } from './art'
+
 const dogClips = [
   ['dog-walk-left', 6], ['dog-run-right', 11.63], ['dog-feed', 5],
   ['stray-feed-umber', 5], ['stray-feed-slate', 5],
 ] as const
 
 export function loadEncounter(scene: Phaser.Scene) {
-  for (const [key] of dogClips) scene.load.spritesheet(key, folder + key + '.png', { frameWidth: 64, frameHeight: 48 })
-  scene.load.image('roadside-body', folder + 'roadside-body.png')
-  for (const key of ['road-theme', 'paw-gravel', 'wheel-gravel']) scene.load.audio(key, folder + key + '.wav')
+  for (const [key] of dogClips) scene.load.spritesheet(key, artUrl('actors/roadside/' + key + '.png'), { frameWidth: 64, frameHeight: 48 })
+  scene.load.image('roadside-body', artUrl('actors/roadside/roadside-body.png'))
+  for (const key of ['road-theme', 'paw-gravel', 'wheel-gravel']) scene.load.audio(key, artUrl('audio/forest/' + key + '.wav'))
 }
 
 type Actor = Phaser.GameObjects.Sprite
