@@ -58,7 +58,8 @@ export class RoadEncounter {
   }
 
   update(dx: number, time: number) {
-    if (this.stage === 'waiting' && this.act.travelMode === 'ride' && dx > 0 && this.player.x >= 590) {
+    if (this.stage === 'waiting' && this.act.travelMode === 'ride' && dx > 0
+      && this.scene.cameras.main.worldView.right >= this.dog.getBounds().right) {
       this.stage = 'approach'
       this.director.play(sequence => this.perform(sequence))
     }
@@ -89,22 +90,23 @@ export class RoadEncounter {
   private async perform(sequence: RoomDirector) {
     const player = this.player, act = this.act
     this.framing.inCutscene = true
-    this.dog.play('dog-up')
-    this.sounds[1]?.play()
-    // Steer from the actual approach into the stopping mark. The authored passage
-    // takes ownership even if the player approached from the edge of the clearing.
+    // Bring the wheels onto the dog's line while the rider is still pedalling.
     const start = { x: player.x, y: player.y }
     const speed = Math.min(142, Math.max(75, player.body!.velocity.length()))
     const stopX = this.dog.x - 68
-    const distance = Phaser.Math.Distance.Between(start.x, start.y, stopX, laneY)
-    const duration = 2000 * distance / speed
-    await sequence.during(duration, t => {
-      const u = 1 - (1 - t) * (1 - t)
-      const x = Phaser.Math.Linear(start.x, stopX, u), y = Phaser.Math.Linear(start.y, laneY, u)
-      act.driveForScene(1 - t, 0, this.scene.time.now)
-      player.body!.reset(x, y)
+    const brakeX = Phaser.Math.Linear(start.x, stopX, 0.48)
+    const rollIn = Phaser.Math.Distance.Between(start.x, start.y, brakeX, laneY)
+    await sequence.during(1000 * rollIn / speed, t => {
+      act.driveForScene(1, 0, this.scene.time.now)
+      player.body!.reset(Phaser.Math.Linear(start.x, brakeX, t), Phaser.Math.Linear(start.y, laneY, t))
     })
+    // Hold the current pedal pose. The wheels coast to a stop without another chain stroke.
     act.driveForScene(0, 0, this.scene.time.now)
+    this.sounds[1]?.play()
+    await sequence.during(2000 * Math.abs(stopX - brakeX) / speed, t => {
+      player.body!.reset(Phaser.Math.Linear(brakeX, stopX, t * (2 - t)), laneY)
+    })
+    this.dog.play('dog-up')
     await sequence.delay(220)
     this.paw()
     await this.moveDog(sequence, stopX + 54, laneY, 800, 'dog-walk-left')
