@@ -2,6 +2,23 @@
 
 [剧情与分镜](./demo-outline.md)定义要做哪些镜头。这份文档定义怎样把镜头做成游戏：**由 Agent 出设计稿、编写美术源文件、校验并接入游戏；用户只审批画面与动作，不需要绘图或操作编辑器。**
 
+## 基础试玩
+
+在项目根目录用 pnpm 12.23.0 安装锁定依赖并启动开发服务。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+打开终端打印的本机地址，用方向键或 WASD 控制步行。固定镜头为 512 × 320。环境采用《风来之国》房间素材。主角加载 `art/actors/traveller/` 下 D「松发」的四向站立和步行图。角色脚下使用从原作 John 平地贴花采出的 1× 影形。松键后，角色朝刚才行走的方向站定。自行车默认显示左侧包，`?bike=right` 显示右侧车图。
+
+- `src/main.ts` 在开发服务器中载入 `src/baseline.ts`。Phaser Loader 读取本机环境清单、地表和各层物件；Arcade Physics 处理脚部移动、场景占地和车轮碰撞。
+- 用 Finder 打开 `local-review/林缘实景/`，看 `试玩-1x.png`、`试玩-2x.png` 和 `整屏对照.png`。房间数据和美术裁片保留在本机，制作、替换与取样依据以该目录的生成资料为准。
+- `pnpm check` 做类型检查，`pnpm test` 核验发布边界与已安装的审稿资源。`pnpm build` 只生成发布说明页。当前试玩从 `pnpm dev` 进入。
+
+- 林缘研究的审稿截图保存在本机 `local-review/林缘/`，包括 `林缘-1x.png`、`灰盒.png` 与 `可走范围.png`。[林缘审稿记录](../local-review/林缘/本机审稿.md) 与[旧路弯首屏](../local-review/旧稿/截图/road-bend.png)保留了当时使用的素材和镜头，供复查。
+
 ## 三个工具，各管一件事
 
 | 工具 | 在项目里的职责 | 交付物 |
@@ -11,6 +28,20 @@
 | [PixelFX（Patch 的 pixelfx）](https://github.com/patch-gg/pixelfx) | **特效制作工具**。例如为分镜 04 编写后轮扬尘，而不是用它重新绘制骑手。特效单独制作，可以改掉浮尘而不用重出骑行帧。 | 原创特效源文件和透明 PNG 帧图。由 Phaser 叠在主体前后，Demo 不必在运行时加载 PixelFX。 |
 
 **游戏读取导出的图片，不在线生成美术。** 阶段性的概念图用来决定造型，不是可以绕过规范直接入库的游戏资源。
+
+### 将已有 PNG 转成可编辑的 PIX
+
+在装有 Python 3 和 Pillow（`python3 -m pip install Pillow`）的环境中，从仓库根目录运行。前两行分别演示转换单张图片和按原目录结构批量转换。第三行用 Pixel-DSL CLI 将修改后的源稿编译回原尺寸 PNG。
+
+```sh
+python3 tools/png_to_pix.py sprite.png sprite.pix
+python3 tools/png_to_pix.py frames/ editable-frames/
+pixel-dsl build sprite.pix -o edited.png --scale 1
+```
+
+生成的网格每格对应一个像素，保留画布、调色板取样和透明度。脚锚、方向、帧序和时长来自对应的动作清单，需要与图片一起保存。重复转换会保留相同输出，遇到内容不同的已有 PIX 会停下，显式传入 `--force` 可以覆盖。16 位通道和多帧 APNG 会报错。
+
+在 Finder 中打开 `local-review/角色研究/John参考/`，用 `动作导览.html` 查原作动作，用 `四向原帧.pix` 查看对好脚点的站姿和步行。项目角色在相邻的 `主角动作/` 中，`traveller.pix` 是可编辑图集，`traveller.json` 记录动作和帧时长，`John与主角-动作对照.gif` 可同步看两人的步态。树下与自行车分镜见 `主角分镜/02-人车动作演示.gif`，对应的逐动作 PIX 在 `主角分镜/动作/`。
 
 ## 美术制作与审批
 
@@ -32,3 +63,78 @@
 尺寸不符、出现未批准颜色或定位数据不一致时，**报告资源名、帧号和原因，不交付该资源**。优先改源稿；确实要换尺寸或调色板，先由用户批准规则变更。程序负责一致性，“狗是否惹人怜爱”“蹬踏有没有重量感”留给画面审批。
 
 发布时保留随包分发的第三方代码或素材要求的许可声明，参见 [Phaser 许可](https://github.com/phaserjs/phaser/blob/master/LICENSE.md)、[Pixel-DSL 仓库与许可](https://github.com/msyavuz/pixel-dsl)及 [PixelFX 许可说明](https://pixelfx.io/licenses/)。
+
+<a id="scene-lighting"></a>
+
+## 场景分块与像素受光 SOP：树下路肩样板
+
+新做或修改场景时先按[项目场景制作技能](../.agents/skills/pixel-scene-production/SKILL.md)选择步骤；本节记录树下路肩的前期研究，保留林缘与旧路弯样板的规格、操作和验证依据。
+
+目标：人在树后会被挡住、在树前能被看见；草台不靠灯也能读出高度。**先审无灯的路，再决定哪几个面值得随灯变化**，不为每块草地配法线。
+
+本节目录：[房间证据](#room-evidence) → [地尺与灰盒](#road-blockout) → [交付图层](#surface-maps) → [本地制图](#lighter-steps) → [入场与审批](#lighting-gates)。
+
+<a id="room-evidence"></a>
+
+### 1．从本篇房间读出什么
+
+本地从 `.local-references/eastward/章节场景/CH2/Green/` 下列两个 `房间.html` 进入，点击「场景引用、地块、坐标、置信来源」，即对应 `资源/scene/design/env/Green/<房间路径>.scene/房间美术.json`。这是**提取的结构与引用**，不是完整的原作渲染；小地图轮廓也不是画面。
+
+| 房间 | 可以核对的原作数据 | 转成我们的画法，不照搬素材 |
+| --- | --- | --- |
+| `Dungeon/Forest_01` | `chapter.confidence=direct`。`default.scene_group` 的 `EWTileMap` 有 `Ground / code / Wall / LowWall`，其一 `tileSize=[34,24]`；`EWDeckCanvas` 另放 `DirtBlock.B`、`TreeLeaves.B` 等。`FX.scene_group.refs` 单列 `texture/shadow/ShadowTreeA.png`。 | 路面先铺连续大色块，路沿用一条有厚度的侧面转折；草簇只在转折、缺口重复变体。树影跨过路沿仍是一片地上投影，不沿每片叶重画一遍。34×24 不是我们的强制网格。 |
+| `Town/RoomHut` | CH2 是按同目录小地图场景推断（`inferred`，不是 `direct`）。`default` 里有地面 tile 层，也有 `SideWall_01/02`、`Bed` 的 deck 和各自的放置变换；另有 `texture/decal-light/Env/Green/HutWindow.png` 引用。 | 室内同理：先让墙脚与床脚落在同一地面，再用局部窗光引导视线；不把整屋画成一张写死灯光的背景。 |
+
+这些字段支持分层和复用的观察，不能据此断言原作光向、碰撞算法、每块都有法线，或某张纹理在最终帧的混合方式。仅在本机研究，不把参考图、纹理或第三方 HTML 放入游戏包。
+
+<a id="road-blockout"></a>
+
+### 2．Agent 做 1× 灰盒，用户先审地面关系
+
+1. 在现有 **512×320 原生像素**上以 1 px 为格，不在放大图描线。林缘旧稿把行人 V3（33×59，脚锚 `(16,54)`）和侧置车（50×37，接地锚 `(25,35)`）原尺寸摆进去，拿鞋底和轮胎量路宽，不拿头顶量碰撞。这两张母版位于本机 `local-review/角色研究/林缘人车/`，本轮直接使用对应的 PNG。
+2. 用三块灰画**树下路肩**：可走路面、草台顶面、朝镜头的路沿立面。标屏幕右为 +x、下为 +y；沿路朝远处走是地面位移，不是跳高。先让顶面有纵深、路沿有连续下缘、树干立在根脚上；关掉纹理和投影仍应一眼看出哪块是面、哪条是坎。
+3. 旧路弯样板的素材在 `local-review/旧稿/road-bend/`。该版由四段 `road-0…3` 按 128 px 接续；路肩叠草簇和 `chalk-bank`，`oak-shadow` 落在地上，`wind-oak` 锚在树根。树、人、车以**接地点 y** 排前后，y 大的后画；树冠若须始终压前景才另切一层。人物绕树、车时只测脚与树根/车轮占地，树冠的透明轮廓和地上阴影都不挡路。该版草台是景片，不因画出立面就自动变成碰撞墙。
+4. 用户只审一处：人在树前、树后和车旁的 1× 对比。若鞋像悬空、草台像地毯或树冠把整条路都挡成禁区，退回改锚、灰面或占地；不靠调灯补救。
+
+<a id="surface-maps"></a>
+
+### 3．拆哪些图，为什么拆
+
+下表是**新做样板**的命名约定，不要求改名现有资源。以 `wind-oak` 为例，能用原色交代的就到此为止。
+
+| 交付 | 负责什么 | 不负责什么 |
+| --- | --- | --- |
+| `wind-oak.png`（原色 / Albedo） | 颜色、材质、轮廓和 alpha；保留足以在无灯时读形的色阶。 | 不把强定向高光或树投到路上的阴影再烘一份。 |
+| `wind-oak-normal.png`（可选） | 记录**表面朝向**：粗树干分左、正、右几面；草台区分顶面与立面。移灯时同一面成组变亮或变暗。 | 不是深度、高度、凹凸描边或遮挡图；平路、衣服印花、静态小草无需逐像素起伏。 |
+| `oak-shadow.png`（已有投影） | 独立铺在受影地面；鞋底/轮胎的接触影也可用扁椭圆。 | 不参加主体的脚点排序和碰撞，不会因树干有 normal 而自动出现。 |
+| `wind-oak-light-mask.png`（可选受光遮罩） | 同表面灰度；压暗树杈深处的**直射光**，白多收光、黑少收光。 | 不是 alpha、跨物体投影或几何遮挡；没有消费遮罩的渲染步骤就先不交。 |
+| `lamp-emissive.png`（可选自发光） | 仅窗芯、灯芯等自己亮的部位，独立在主体上合成。 | 不等于照亮邻居的光源。谁挡住谁仍由分块与深度决定，不需 normal。 |
+
+原色与逐像素配图共用画布、透明轮廓、帧序、裁切矩形、脚锚和翻面；投影另定**落地锚**。Normal 的 RGB 是方向数据：按 `RGB / 255 × 2 − 1` 解码并归一化，近似 `(128,128,255)` 是朝观察者的平面。不要套原色调色板、色彩分级、柔化或有损压缩。水平镜像既要镜像像素和锚，又要使法线 x 分量反向（离线镜像图即 `R′=255−R`）；若渲染器已变换方向就不要再反一次。左右不对称的车包、装置按真实朝向出帧，不能靠翻面改设计。
+
+<a id="lighter-steps"></a>
+
+### 4．用本地 Pixel Art Lighter v3.6.1 制图与检视
+
+Agent 在本机浏览器打开 `.local-references/Pixel-Art-Lighter-v3.6.1.html`，入口 **About Pixel Art Lighter → How to use**。这是能生成、手修、预览并独立导出贴图的离线工具，不是 Phaser 插件，不需安装或上传。只操作原创工作副本。
+
+1. **装图。** 在 `Albedo` 用 `Browse` 或拖入一张原尺寸 PNG；可在 `Normal`、`Light Mask` 载入同尺寸配图。每个槽位对应一张 PNG：已排好的 sheet 可作为**整张图**，没看到 atlas JSON、切帧或逐帧导出入口；要做动画，由项目保持两张 sheet 的帧布局一致。生成上限是每图 4,194,304 像素。支持透明 PNG，生成的 Normal 和 Light Mask 复制 Albedo 的 alpha；`Detect BG / Hide BG` 依颜色识别背景，不替代正确的透明母版。
+2. **生成初稿。** `Normal → Create`，草台可从 `Preset: Terrain`、树干从 `Object` 起步。它依相连色簇、亮度和轮廓估形，不认识树皮或衣纹。先调 `Shape Strength`，用 `Edge Width / Facet Splitting` 保住大面，按需 `Merge Outlines`，以 `Normal Strength` 收敛强度，再 `Apply`。需要遮光才走 `Light Mask → Create`，用 `Shading Strength / Darkest Value / Lightest Value / Cavity Darkening` 限制直射光，再 `Apply`。
+3. **手修（不是直接涂 RGB）。** 有已载入或生成的图后点该槽的 `Modify`。`Wand (W)` 选相连色簇，`Pencil (B)` 画的是**选区**，`Marquee (M)` 框选。树皮纹理与外轮廓并入所属面，在 `Apply Direction` 指方向，或点 `Face Angle` 球面，以 `Angle Strength` 调倾角；遮罩则用 `Relative` 或 `Fixed` 调选区亮度。用 `Show Texture` 对照效果后 `Apply`。若同一色簇跨了顶面/立面，直接分选区指定两面，比增强全图划算。需要文本母版时也可用 Pixel-DSL 的独立向量色板写 normal PNG，再载入 `Normal` 检视。
+4. **检视并导出。** `View` 切 `Albedo / Normal / Light Mask / Final`；在 `Final` 拖光或开 `Follow Mouse`，固定 `Height / Falloff / Brightness / Ambient`。屏幕像素向下为 +y，但此工具向上倾的面写 **+Y（G>128）**、向下为 −Y；右倾为 +X（R>128），光向量用 `(lightX−x, y−lightY, height)`。各槽的 `Export` 原尺寸原通道保存 `*-Normal.png` 或 `*-Light Mask.png`，**不会翻行或反转绿通道**；按项目命名另存。画布下载按钮始终出 `*-Final.png`（已打光合成图），只拿来比较，不当配图或再受光的原色。
+
+<a id="lighting-gates"></a>
+
+### 5．入场路线与审批门槛
+
+基础试玩用 `Phaser.AUTO` 选择渲染器，本机基准沿用房间美术的色块与原生部件。测试动态光时先确认实际运行于 WebGL，并在相同镜头下保存无灯对照。
+
+**试验单个受光表面。** Agent 先只试一个树干或一段路沿：在 WebGL 场景预载 `this.load.image(key, [albedoURL, normalURL])`；创建时 `this.lights.enable()`、`this.lights.setAmbientColor(...)`，只对试样 `image.setLighting(true)`，用 `this.lights.addLight(x, y, radius, color, intensity)` 移一盏灯。未配 normal 的受光物使用平法线；Light Mask、自发光与跨物体投影**不是**这个加载对的额外自动槽。见 [Phaser 4 官方随包指南：Cone Lights 的 Requirements](https://github.com/phaserjs/phaser/blob/v4.2.1/docs/Phaser%204%20Cone%20Lights/Phaser%204%20Cone%20Lights.md#requirements) 及 [4.2.1 ImageFile 加载说明](https://github.com/phaserjs/phaser/blob/v4.2.1/src/loader/filetypes/ImageFile.js)；不搬用 v3 的 Light2D pipeline。预算不足先减灯/减受光对象，再回无灯原色+单份地影；不为动光牺牲像素边界或步行可读性。
+
+**已校准的起点。** 本地 Chromium 无服务色条对照中，4.2.1 WebGL 上灯照 +Y / −Y 面的输出红通道分别为 117 / 9，右灯照 +X / −X 面为 113 / 9，左灯、下灯也亮在对应面。与本版 Lighter 的高绿朝上相符：这条单图、未镜像路径**不预翻 G**。数据取自单独的 WebGL 色条试样。换导出器、使用 `flipX` 或改用图集时仍要复测。
+
+| 关口 | Agent 怎么验 | 通过才交用户看什么 |
+| --- | --- | --- |
+| 四向光 | 固定中性灯色、高度、距离、环境亮度，以树干左右面和路沿上下倾面为标记，依次从左、右、上、下照；每对相反面应交换明暗。Lighter 和目标 WebGL 分别验原向、镜像。只在目标上下响应相反时查 G 约定，在导入或采样**一处**反 G 后复测四向，不凭紫色外观猜。 | 一组同位置四光位对比：树干有体积、草台顶和路沿不同面、V3 脸和车轮不被纹理高光抢掉。用目标 WebGL 渲染器实测。 |
+| 接缝与遮挡 | 路块拼接处在四种光位下均不出亮线、黑边或跨帧跳锚；以原尺寸、整数倍检查。让人从树后走到树前、绕过车，两侧脚点前后交换正确、只在占地处受阻。关灯检查树下没有“原色一片黑 + 另叠树影”的双影。 | 同地点有灯/无灯、树前/树后对照。若两种灯下读成两条路或去灯就看不出路沿，先修分块与原色。 |
+| 扩展或停止 | 用户批准**这一处样板**后，Agent 才把同名、同帧、同锚和四向检验用于下一块/下一帧。普通平地保留无 normal；若动光没有改善读形，就保留原色与固定投影。 | 用户批辨识度和光感，不操作 Lighter、不批算法参数。试玩的入口与资源目录见[基础试玩](#基础试玩)。 |

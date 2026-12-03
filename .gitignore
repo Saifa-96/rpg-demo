@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+.DS_Store
+*.tsbuildinfo
+__pycache__/
+
+# Read-only references and the local playground (including archived drafts).
+/.local-references/
+/local-review/
