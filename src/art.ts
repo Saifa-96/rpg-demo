@@ -5,7 +5,7 @@ const urls = import.meta.glob<string>([
   '/art/actors/traveller/story/*.png',
   '/art/actors/roadside/*.png',
   '/art/vehicles/bicycle/*.png',
-  '/art/audio/forest/*.wav',
+  '/art/audio/forest/*.{m4a,wav}',
   '/art/scenes/forest/*/{scene.json,ground.png,shade.png}',
   '/art/scenes/forest/props/*.png',
 ], { eager: true, query: '?url', import: 'default' })

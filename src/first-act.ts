@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { addForestSound, playForestSound } from './forest-audio'
 import { artUrl } from './art'
 import poses from '../art/actors/traveller/story/poses.json'
 import { RoomCamera } from './room-camera'
@@ -8,7 +9,6 @@ const packDirections = ['right', 'down', 'left', 'up'] as const
 export type Facing = typeof packDirections[number]
 const storyClips = Object.entries(poses.clips)
 const bikeActions = new Set(storyClips.filter(([, clip]) => clip.bike).map(([name]) => name))
-const sounds = ['leaves', 'wings', 'stomach', 'breath', 'chain']
 
 export function loadAct(scene: Phaser.Scene) {
   scene.load.spritesheet('traveller-pack', artUrl('actors/traveller/pocket/pack.png'), { frameWidth: 33, frameHeight: 59 })
@@ -23,7 +23,6 @@ export function loadAct(scene: Phaser.Scene) {
   }
   scene.load.image('cycle-right', artUrl('vehicles/bicycle/side-mount-right.png'))
   scene.load.image('cycle-left', artUrl('vehicles/bicycle/side-mount-left.png'))
-  for (const name of sounds) scene.load.audio(name, artUrl('audio/forest/' + name + '.wav'))
 }
 
 export interface ActTravel {
@@ -49,8 +48,8 @@ export class FirstAct {
   private readonly bird: Sprite
   private readonly dog: Sprite
   private readonly label: Phaser.GameObjects.Text
-  private readonly leaves: Phaser.Sound.BaseSound
-  private readonly chain: Phaser.Sound.BaseSound
+  private readonly leaves?: Phaser.Sound.BaseSound
+  private readonly chain?: Phaser.Sound.BaseSound
   private readonly ui = document.createElement('section')
   private readonly hint: HTMLElement
   private readonly panel: HTMLElement
@@ -90,8 +89,8 @@ export class FirstAct {
     this.shade(this.dog)
     this.label = scene.add.text(0,0,'', { fontFamily: 'sans-serif', fontSize: '12px', color: '#fff5d7', backgroundColor: '#243029', padding: { x: 5, y: 2 } })
       .setOrigin(.5,1).setDepth(10000).setVisible(false)
-    this.leaves = scene.sound.add('leaves', { loop: true, volume: .24 })
-    this.chain = scene.sound.add('chain', { volume: .35 })
+    this.leaves = addForestSound(scene, 'leaves', { loop: true, volume: .24 })
+    this.chain = addForestSound(scene, 'chain', { volume: .35 })
     this.ui.id = 'act-ui'
     this.ui.innerHTML = '<button class="start-act" type="button">进入林缘</button><div class="bag-panel" role="dialog" aria-modal="true" hidden></div>'
     document.querySelector('#field')!.append(this.ui)
@@ -105,7 +104,7 @@ export class FirstAct {
     if (travel.restored || !travel.openingRoom) {
       this.startButton.hidden = true
       this.framing.setFocus(player, player, true)
-      this.leaves.play()
+      this.leaves?.play()
       if (travel.restored === 'ride') {
         this.pedalled = true
         this.cycle.setPosition(player.x, player.y)
@@ -173,7 +172,7 @@ export class FirstAct {
     if (this.phase !== 'ready' || this.travel.inputLocked()) return
     this.startButton.hidden = true
     this.phase = 'wake'
-    this.leaves.play()
+    this.leaves?.play()
     this.scene.time.delayedCall(800, () => {
       const drop = this.scene.add.ellipse(this.player.x + 4,this.bird.y + 5,2,3,0xdad8bc).setDepth(999)
       this.scene.tweens.add({ targets: drop, y:this.player.y-26, duration:220, ease:'Quad.easeIn', onComplete:()=>{
@@ -181,13 +180,13 @@ export class FirstAct {
         this.showPose('wake')
         this.scene.time.delayedCall(260, () => {
           this.bird.play('fly')
-          this.scene.sound.play('wings', { volume:.4 })
+          playForestSound(this.scene, 'wings', { volume:.4 })
           this.scene.tweens.add({targets:this.bird, x:this.bird.x+110,y:this.bird.y-165,duration:1050,onComplete:()=>this.bird.setVisible(false)})
         })
         this.pose.once('animationcomplete', () => {
           this.showPose('wipe')
           this.pose.once('animationcomplete', () => {
-            this.scene.sound.play('stomach', {volume:.45})
+            playForestSound(this.scene, 'stomach', {volume:.45})
             this.stand()
             this.phase = 'pocket'
             this.refresh()
@@ -269,7 +268,7 @@ export class FirstAct {
     if (this.phase === 'pannier' && bag === 'pannier') {
       this.phase = 'sigh'
       this.scene.time.delayedCall(520, () => {
-        this.scene.sound.play('breath', {volume:.5})
+        playForestSound(this.scene, 'breath', {volume:.5})
         this.phase = 'mount'
         this.stand()
         this.refresh()
@@ -343,7 +342,7 @@ export class FirstAct {
     this.player.setVelocity(this.direction.x, this.direction.y)
     this.pose.play(this.right ? 'ride-right' : 'ride', true).setDisplayOrigin(this.right ? 51 : 45,69)
     if (time - this.lastChain > 410) {
-      this.chain.play()
+      this.chain?.play()
       this.lastChain = time
     }
   }
@@ -394,8 +393,8 @@ export class FirstAct {
 
   destroy() {
     this.scene.input?.keyboard?.off('keydown',this.key,this)
-    this.leaves.destroy()
-    this.chain.destroy()
+    this.leaves?.destroy()
+    this.chain?.destroy()
     this.ui.remove()
     this.hint.textContent = ''
   }

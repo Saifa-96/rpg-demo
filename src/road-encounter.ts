@@ -3,6 +3,7 @@ import type { FirstAct } from './first-act'
 import type { RoomCamera } from './room-camera'
 import type { RoomDirector } from './room-director'
 
+import { addForestSound } from './forest-audio'
 import { artUrl } from './art'
 
 const dogClips = [
@@ -13,7 +14,6 @@ const dogClips = [
 export function loadEncounter(scene: Phaser.Scene) {
   for (const [key] of dogClips) scene.load.spritesheet(key, artUrl('actors/roadside/' + key + '.png'), { frameWidth: 64, frameHeight: 48 })
   scene.load.image('roadside-body', artUrl('actors/roadside/roadside-body.png'))
-  for (const key of ['road-theme', 'paw-gravel', 'wheel-gravel']) scene.load.audio(key, artUrl('audio/forest/' + key + '.wav'))
 }
 
 type Actor = Phaser.GameObjects.Sprite
@@ -29,10 +29,10 @@ export class RoadEncounter {
   private pedalling = 0
   private lastPaw = 0
   private stage: 'waiting' | 'approach' | 'company' | 'pack' | 'exit' = 'waiting'
-  private readonly sounds: Phaser.Sound.BaseSound[]
+  private readonly sounds: (Phaser.Sound.BaseSound | undefined)[]
 
   constructor(private scene: Phaser.Scene, private act: FirstAct, private player: Player,
-    private framing: RoomCamera, private director: RoomDirector, private music: Phaser.Sound.BaseSound,
+    private framing: RoomCamera, private director: RoomDirector, private music: Phaser.Sound.BaseSound | undefined,
     private shade: (actor: Actor | Phaser.GameObjects.Image) => void, finished: boolean,
     private leave: () => void, private reachedExit: () => boolean) {
     this.dog = act.dogActor
@@ -48,7 +48,7 @@ export class RoadEncounter {
       const dog = scene.add.sprite(x,y,key).setDisplayOrigin(32,36).setFlipX(flip).setDepth(y).play(key)
       shade(dog)
     }
-    this.sounds = [scene.sound.add('paw-gravel', { volume: 0.53 }), scene.sound.add('wheel-gravel', { volume: 0.48 })]
+    this.sounds = [addForestSound(scene, 'paw-gravel', { volume: 0.53 }), addForestSound(scene, 'wheel-gravel', { volume: 0.48 })]
     if (finished) {
       this.stage = 'exit'
       this.dog.setVisible(true)
@@ -70,7 +70,7 @@ export class RoadEncounter {
   }
 
   private paw(time = this.scene.time.now) {
-    this.sounds[0].play()
+    this.sounds[0]?.play()
     this.lastPaw = time
   }
 
@@ -90,7 +90,7 @@ export class RoadEncounter {
     const player = this.player, act = this.act
     this.framing.inCutscene = true
     this.dog.play('dog-up')
-    this.sounds[1].play()
+    this.sounds[1]?.play()
     // Steer from the actual approach into the stopping mark. The authored passage
     // takes ownership even if the player approached from the edge of the clearing.
     const start = { x: player.x, y: player.y }
@@ -125,11 +125,11 @@ export class RoadEncounter {
       Phaser.Math.Linear(chase.x, player.x - 49, t), Phaser.Math.Linear(chase.y, trailingY, t)))
     this.following = true
     this.stage = 'company'
-    this.music.play()
+    this.music?.play()
     // Stop on the image: both dogs and the visible clothing must be inside the frame.
     const camera = this.scene.cameras.main
     await sequence.until(() => camera.worldView.right >= victim.x + 66)
-    this.music.pause()
+    this.music?.pause()
     this.stage = 'pack'
     await sequence.until(() => this.dog.x >= victim.x - 49)
     this.following = false
@@ -137,7 +137,7 @@ export class RoadEncounter {
     this.dog.play('dog-feed')
     await sequence.until(() => camera.worldView.left >= victim.x + 50)
     await sequence.delay(760)
-    this.music.resume()
+    this.music?.resume()
     this.stage = 'exit'
     this.framing.cutsceneTrackingSpeed = 0.55
     await sequence.until(this.reachedExit)
@@ -146,5 +146,5 @@ export class RoadEncounter {
     this.leave()
   }
 
-  destroy() { for (const sound of this.sounds) sound.destroy() }
+  destroy() { for (const sound of this.sounds) sound?.destroy() }
 }

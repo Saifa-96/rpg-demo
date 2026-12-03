@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { addForestSound, forestSounds, loadForestAudio, retryForestAudio } from './forest-audio'
 import { artUrl } from './art'
 import { FirstAct, loadAct, type Facing } from './first-act'
 import { WorldSession } from './world-session'
@@ -64,7 +65,11 @@ class ForestReview extends Phaser.Scene {
       this.world.bike.right = side === 'right'
       this.load.image('cycle', artUrl('vehicles/bicycle/side-mount-' + side + '.png'))
     }
-    if (this.storyMode && !this.textures.exists('traveller-pack')) { loadAct(this); loadEncounter(this) }
+    if (this.storyMode && !this.textures.exists('traveller-pack')) {
+      loadAct(this)
+      loadEncounter(this)
+      loadForestAudio(this)
+    }
 
     // Neighbouring rooms are small. Warm both before play so a match cut needs no loading frame.
     const directories = this.storyMode ? { camp: 'camp', road: 'west-entry' } : { road: 'clearing' }
@@ -89,7 +94,8 @@ class ForestReview extends Phaser.Scene {
   }
 
   private onLoadError(file: Phaser.Loader.File) {
-    this.missing.add(file.key)
+    if (file.type === 'audio') retryForestAudio(this, file)
+    else this.missing.add(file.key)
   }
 
   create() {
@@ -99,6 +105,12 @@ class ForestReview extends Phaser.Scene {
       status.textContent = '场景素材载入失败：' + [...this.missing].join('、')
       return
     }
+
+    const audioStatus = document.querySelector<HTMLElement>('#audio-status')!
+    if (this.storyMode) {
+      const available = forestSounds.filter(key => this.cache.audio.exists(key)).length
+      audioStatus.textContent = available === forestSounds.length ? '' : available ? '部分声音未载入' : '无声试玩'
+    } else audioStatus.textContent = ''
 
     const entry = this.storyMode ? this.world.arrive() : undefined
     const roomId = this.storyMode ? this.world.room : 'road'
@@ -156,7 +168,7 @@ class ForestReview extends Phaser.Scene {
           encounterFinished: () => this.world.dogEncounterFinished,
           bikeHere: this.world.bike.room === roomId, inputLocked: () => !!this.world.pending || !!this.director?.active })
       if (roomId === 'camp') {
-        this.music ??= this.sound.add('road-theme', { loop: true, volume: 0.42 })
+        this.music ??= addForestSound(this, 'road-theme', { loop: true, volume: 0.42 })
         this.encounter = new RoadEncounter(this, this.act, player, framing, this.director, this.music,
           actor => this.shadeActor(actor), this.world.dogEncounterFinished, () => {
             if (this.openFromStory('road.west')) this.world.dogEncounterFinished = true

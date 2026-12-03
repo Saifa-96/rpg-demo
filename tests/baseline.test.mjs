@@ -111,7 +111,10 @@ test('the playable static build includes only runtime art for the forest demo', 
   }
   const files = await readdir(outDir, { recursive: true })
   assert.equal(files.filter(file => /(?:^|\/)scene-[\w-]+\.json$/.test(file)).length, 3)
-  assert.ok(files.some(file => file.endsWith('.wav')))
+  const audioNames = ext => files.filter(file => file.endsWith(ext))
+    .map(file => file.slice(file.lastIndexOf('/') + 1).replace(/-[\w-]{8}\.(wav|m4a)$/, '')).sort()
+  assert.deepEqual(audioNames('.m4a'), ['breath', 'chain', 'leaves', 'paw-gravel', 'road-theme', 'stomach', 'wheel-gravel', 'wings'])
+  assert.deepEqual(audioNames('.wav'), audioNames('.m4a'))
   assert.ok(files.some(file => /(?:^|\/)ride-right-.*\.png$/.test(file)))
   assert.ok(!files.some(file => /\.(pix|md|py)$/.test(file)))
 })
