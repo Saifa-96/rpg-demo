@@ -1,0 +1,323 @@
+{
+  "layerBox": [
+    16,
+    25,
+    70,
+    71
+  ],
+  "clips": {
+    "nap": {
+      "bike": false,
+      "loop": true,
+      "frames": [
+        {
+          "neck": [
+            39,
+            49
+          ],
+          "closed": true,
+          "ms": 850
+        },
+        {
+          "neck": [
+            40,
+            49
+          ],
+          "closed": true,
+          "ms": 850
+        }
+      ]
+    },
+    "wake": {
+      "bike": false,
+      "loop": false,
+      "frames": [
+        {
+          "neck": [
+            39,
+            49
+          ],
+          "closed": true,
+          "ms": 260
+        },
+        {
+          "neck": [
+            40,
+            49
+          ],
+          "closed": false,
+          "ms": 120
+        },
+        {
+          "neck": [
+            45,
+            49
+          ],
+          "closed": false,
+          "ms": 180
+        },
+        {
+          "neck": [
+            54,
+            46
+          ],
+          "closed": false,
+          "ms": 210
+        },
+        {
+          "neck": [
+            48,
+            36
+          ],
+          "closed": false,
+          "ms": 420
+        }
+      ]
+    },
+    "wipe": {
+      "bike": false,
+      "loop": false,
+      "frames": [
+        {
+          "neck": [
+            48,
+            36
+          ],
+          "closed": false,
+          "ms": 160
+        },
+        {
+          "neck": [
+            49,
+            36
+          ],
+          "closed": false,
+          "ms": 140
+        },
+        {
+          "neck": [
+            48,
+            36
+          ],
+          "closed": false,
+          "ms": 180
+        },
+        {
+          "neck": [
+            46,
+            36
+          ],
+          "closed": false,
+          "ms": 170
+        },
+        {
+          "neck": [
+            47,
+            36
+          ],
+          "closed": false,
+          "ms": 300
+        }
+      ]
+    },
+    "pannier": {
+      "bike": true,
+      "loop": false,
+      "frames": [
+        {
+          "neck": [
+            36,
+            37
+          ],
+          "closed": false,
+          "ms": 220
+        },
+        {
+          "neck": [
+            41,
+            40
+          ],
+          "closed": false,
+          "ms": 240
+        },
+        {
+          "neck": [
+            43,
+            43
+          ],
+          "closed": false,
+          "ms": 340
+        },
+        {
+          "neck": [
+            42,
+            41
+          ],
+          "closed": false,
+          "ms": 240
+        },
+        {
+          "neck": [
+            40,
+            39
+          ],
+          "closed": false,
+          "ms": 440
+        }
+      ]
+    },
+    "mount": {
+      "bike": true,
+      "loop": false,
+      "frames": [
+        {
+          "neck": [
+            46,
+            37
+          ],
+          "closed": false,
+          "ms": 220
+        },
+        {
+          "neck": [
+            48,
+            34
+          ],
+          "closed": false,
+          "ms": 170
+        },
+        {
+          "neck": [
+            54,
+            32
+          ],
+          "closed": false,
+          "ms": 200
+        },
+        {
+          "neck": [
+            54,
+            31
+          ],
+          "closed": false,
+          "ms": 400
+        }
+      ]
+    },
+    "ride": {
+      "bike": true,
+      "loop": true,
+      "frames": [
+        {
+          "neck": [
+            54,
+            31
+          ],
+          "closed": false,
+          "ms": 105
+        },
+        {
+          "neck": [
+            54,
+            31
+          ],
+          "closed": false,
+          "ms": 105
+        },
+        {
+          "neck": [
+            54,
+            31
+          ],
+          "closed": false,
+          "ms": 105
+        },
+        {
+          "neck": [
+            54,
+            31
+          ],
+          "closed": false,
+          "ms": 105
+        },
+        {
+          "neck": [
+            54,
+            31
+          ],
+          "closed": false,
+          "ms": 105
+        },
+        {
+          "neck": [
+            54,
+            31
+          ],
+          "closed": false,
+          "ms": 105
+        },
+        {
+          "neck": [
+            54,
+            31
+          ],
+          "closed": false,
+          "ms": 105
+        },
+        {
+          "neck": [
+            54,
+            31
+          ],
+          "closed": false,
+          "ms": 105
+        }
+      ]
+    },
+    "stop": {
+      "bike": true,
+      "loop": false,
+      "frames": [
+        {
+          "neck": [
+            54,
+            31
+          ],
+          "closed": false,
+          "ms": 320
+        },
+        {
+          "neck": [
+            51,
+            32
+          ],
+          "closed": false,
+          "ms": 240
+        },
+        {
+          "neck": [
+            48,
+            35
+          ],
+          "closed": false,
+          "ms": 200
+        },
+        {
+          "neck": [
+            46,
+            37
+          ],
+          "closed": false,
+          "ms": 420
+        }
+      ]
+    }
+  },
+  "pocketHoldMs": [
+    220,
+    170,
+    260,
+    300,
+    360
+  ]
+}

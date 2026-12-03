@@ -11,9 +11,10 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开终端打印的本机地址，用方向键或 WASD 控制步行。固定镜头为 512 × 320。环境采用《风来之国》房间素材。主角加载 `art/actors/traveller/` 下 D「松发」的四向站立和步行图。角色脚下使用从原作 John 平地贴花采出的 1× 影形。松键后，角色朝刚才行走的方向站定。自行车默认显示左侧包，`?bike=right` 显示右侧车图。
+打开终端打印的本机地址后，按 Enter 进入第一幕。方向键或 WASD 控制走路和骑车，B 打开随身包，E 在车旁打开侧包，Esc 关闭，F 上下车。镜头以 512 × 320 取景，跟随主角从营地驶入下一间林地。骑近路中央的小狗，移动和包具操作即交给演出；进入新房后可继续骑行或返回。普通对白用 Enter 或空格继续，短喊自动消退。跨房流程与原作研究见[世界、房间和角色控制](./world-and-rooms.md)。单屏美术对照使用 `?view=forest`，2× 切焦试验使用 `?camera=study`。环境采用《风来之国》房间素材。主角加载 `art/actors/traveller/` 下 D「松发」的四向站立和步行图。角色脚下使用从原作 John 平地贴花采出的 1× 影形。松键后，角色朝刚才行走的方向站定。自行车默认显示左侧包，`?bike=right` 显示右侧车图。
 
 - `src/main.ts` 在开发服务器中载入 `src/baseline.ts`。Phaser Loader 读取本机环境清单、地表和各层物件；Arcade Physics 处理脚部移动、场景占地和车轮碰撞。
+- 第一幕使用 `local-review/第一幕/` 里的扩展地面、碎石和临时动物图条，以及 `art/actors/traveller/story/` 的剧情动作图条。`body-layers.pix` 中每列是一个姿势，三行依次是远侧肢体、衣身与腿、近侧手臂。`poses.json` 记录颈点和时长；更换头部后用 `python3 tools/build_traveller_story.py` 重新合成。重建本机扩展素材时运行 `python3 local-review/第一幕/生成.py`。
 - 用 Finder 打开 `local-review/林缘实景/`，看 `试玩-1x.png`、`试玩-2x.png` 和 `整屏对照.png`。房间数据和美术裁片保留在本机，制作、替换与取样依据以该目录的生成资料为准。
 - `pnpm check` 做类型检查，`pnpm test` 核验发布边界与已安装的审稿资源。`pnpm build` 只生成发布说明页。当前试玩从 `pnpm dev` 进入。
 

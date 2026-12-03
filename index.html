@@ -16,6 +16,16 @@
     #status:empty { display: none; }
     footer { display: flex; align-items: baseline; justify-content: space-between; padding-top: 9px; }
     h1 { margin: 0; font: 600 16px/1.5 "Songti SC", serif; }
+    #act-ui { position: absolute; z-index: 1; inset: 0; pointer-events: none; display: grid; place-items: center; }
+    #act-ui button { pointer-events: auto; background: #28352f; color: #fff4d5; border: 1px solid #afa184; padding: .4em 1em; font: inherit; cursor: pointer; }
+    #act-ui .start-act { align-self: end; margin-bottom: 5%; }
+    .bag-panel { pointer-events: auto; width: min(72%, 310px); padding: 16px 20px; background: #202d28f5; color: #e9dfc5; border: 2px solid #ac9a75; }
+    .bag-panel h2 { font: 600 20px/1.3 "Songti SC", serif; margin: 0 0 12px; }
+    .bag-panel ul { list-style: none; padding: 0; }
+    .bag-panel li { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    #act-ui li button { font-size: 12px; }
+    .bag-panel p { color: #c0c5b8; }
+    #camera-hint:not(:empty) { margin-left: .6em; }
     kbd { font-family: ui-monospace, monospace; }
     small { color: #c0c5b8; }
   </style>
@@ -23,7 +33,7 @@
 <body>
   <main>
     <div id="field" aria-label="可步行的林缘场景"><span id="status" role="status">正在载入场景…</span></div>
-    <footer><h1>林缘</h1><small><kbd>WASD</kbd> 或方向键移动</small></footer>
+    <footer><h1>林缘</h1><small><kbd>WASD</kbd> 或方向键移动<span id="camera-hint"></span></small></footer>
   </main>
   <script type="module" src="/src/main.ts"></script>
 </body>
