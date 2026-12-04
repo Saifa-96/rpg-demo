@@ -161,3 +161,48 @@ function axisLerp(travel: Travel, distance: number, lerp: number) {
   if (travel === 'both' || (travel === 'increasing' && distance > 0) || (travel === 'decreasing' && distance < 0)) return lerp
   return 0
 }
+
+interface WorkspaceView {
+  width: number; height: number; zoom: number; scrollX: number; scrollY: number
+  setZoom(value: number): unknown
+  centerOn(x: number, y: number): unknown
+  setScroll(x: number, y: number): unknown
+}
+
+/** Free navigation for an authoring viewport, independent of the player's camera bounds. */
+export class WorkspaceCamera {
+  private fitted = true
+  private readonly camera: WorkspaceView
+  private readonly room: Rect
+
+  constructor(camera: WorkspaceView, room: Rect) {
+    this.camera = camera
+    this.room = room
+    this.fit()
+  }
+
+  fit() {
+    const { camera, room } = this
+    camera.setZoom(Math.max(0.001, Math.min(camera.width / room.width, camera.height / room.height) * 0.94))
+    camera.centerOn(room.x + room.width / 2, room.y + room.height / 2)
+    this.fitted = true
+  }
+
+  resize() { if (this.fitted) this.fit() }
+
+  pan(dx: number, dy: number) {
+    const cam = this.camera
+    cam.setScroll(cam.scrollX - dx / cam.zoom, cam.scrollY - dy / cam.zoom)
+    this.fitted = false
+  }
+
+  zoomAt(factor: number, x = this.camera.width / 2, y = this.camera.height / 2) {
+    const cam = this.camera
+    const old = cam.zoom
+    const zoom = Math.min(16, Math.max(0.001, old * factor))
+    const delta = 1 / old - 1 / zoom
+    cam.setScroll(cam.scrollX + (x - cam.width / 2) * delta, cam.scrollY + (y - cam.height / 2) * delta)
+    cam.setZoom(zoom)
+    this.fitted = false
+  }
+}

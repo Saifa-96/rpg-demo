@@ -23,11 +23,13 @@ export interface Room {
 }
 
 /** Place the baked ground and foot-sorted scenery identically in both apps. */
-export function drawRoom(scene: Phaser.Scene, room: Room, id: string) {
+export function drawRoom(scene: Phaser.Scene, room: Room, id: string,
+  onProp?: (image: Phaser.GameObjects.Image, index: number) => void) {
   const ground = scene.add.image(0, 0, id + '/' + room.ground).setOrigin(0).setDepth(-10000)
-  for (const prop of room.props) {
-    scene.add.image(prop.x, prop.y, id + '/' + prop.texture).setName(prop.texture)
+  for (const [index, prop] of room.props.entries()) {
+    const image = scene.add.image(prop.x, prop.y, id + '/' + prop.texture).setName(prop.texture)
       .setDisplayOrigin(prop.anchorX, prop.anchorY).setDepth(prop.depth ?? prop.y)
+    onProp?.(image, index)
   }
   return ground
 }

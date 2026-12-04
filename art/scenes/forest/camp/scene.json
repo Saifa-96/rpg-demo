@@ -1237,8 +1237,8 @@
     {
       "texture": "object-8d627e64a79c5a.png",
       "name": "OB_Tree_Green_47",
-      "x": 309,
-      "y": 169,
+      "x": 301,
+      "y": 173,
       "anchorX": 25,
       "anchorY": 103
     },
@@ -1373,8 +1373,8 @@
     {
       "texture": "object-a0a14f2f5b6e20.png",
       "name": "Campfire",
-      "x": 325,
-      "y": 185,
+      "x": 329,
+      "y": 194,
       "anchorX": 0,
       "anchorY": 36
     },
@@ -1405,8 +1405,8 @@
     {
       "texture": "object-49c85b4ef8129b.png",
       "name": "WoodPost.A",
-      "x": 407,
-      "y": 190,
+      "x": 383,
+      "y": 187,
       "anchorX": 0,
       "anchorY": 13
     },
@@ -1421,8 +1421,8 @@
     {
       "texture": "object-49c85b4ef8129b.png",
       "name": "WoodPost.A",
-      "x": 368,
-      "y": 196,
+      "x": 367,
+      "y": 202,
       "anchorX": 0,
       "anchorY": 13
     },

@@ -21,7 +21,7 @@ pnpm dev
 
 | 命令 | 用途 |
 | --- | --- |
-| `pnpm dev:editor` | 在本地启动房间预览，默认端口 5174 |
+| `pnpm dev:editor` | 启动可保存房间数据的本地场景工作台，默认端口 5174 |
 | `pnpm build:editor` | 单独构建场景工作台至 `apps/editor/dist/` |
 | `pnpm lint` | 用 Biome 检查源码和配置 |
 | `pnpm check` | 运行 Biome lint 及根项目、各工作区的 TypeScript 类型检查 |
@@ -34,9 +34,16 @@ pnpm dev
 
 桌面试玩把游戏代码、房间数据、图片和声音打进同一个 HTML。可以把这个文件单独复制到其他目录或电脑，用 Chrome 打开。日常开发仍使用 `pnpm dev` 热更新。后续接入 Electron 时，主进程可通过 `BrowserWindow.loadFile()` 打开同一份产物。
 
+## 用工作台调整场景
+
+1. 运行 `pnpm dev:editor` 打开工作台。选择房间后会展示全景，滚轮在鼠标位置缩放，右键拖动平移。「全景」可随时回到整张地图。
+2. 在「摆件」层点选树、草或其他独立物件，拖动可修改它的世界坐标。重叠物件可以从底栏列表选取，也能直接输入 X、Y 精确定位脚点。「碰撞框」层可以查看和移动阻挡区。当前房间分别记录摆件和碰撞框，移动带碰撞的物件时也要调整对应的框。地面和烘焙阴影保存在 PNG 中。
+3. 点击「保存到游戏」写回 `art/scenes/forest/<房间>/scene.json`。游戏与工作台读取同一份文件。刷新本地试玩即可查看，已生成的网页或桌面包需要重新构建。林缘营地是剧情起点，西侧入口是骑出营地后的房间，林间空地可在试玩地址后加 `?view=forest` 查看。
+4. 「导出 JSON」可单独保存一份完整草稿。静态工作台通过导出交付修改，将下载的文件替换到对应房间的 `scene.json` 后即可使用。
+
 ## 项目目录
 
-- `apps/editor/` 是独立的场景工作台，运行 `pnpm dev:editor` 可以切换查看三个林缘房间。
+- `apps/editor/` 是独立的场景工作台，负责房间浏览、编辑和本地保存。
 - [角色库](packages/characters/README.md)提供主角、小狗、野狗和麻雀的按需预载、实例创建与动作控制。
 - [`packages/utils/`](packages/utils/README.md) 是 Node/TypeScript 离线素材工具，根目录运行 `pnpm assets --help`。
 - [`packages/camera/`](packages/camera/README.md) 为游戏和编辑器提供房间跟随、限位、切焦与分区构图。
