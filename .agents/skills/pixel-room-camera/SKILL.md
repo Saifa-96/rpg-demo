@@ -16,7 +16,7 @@ description: 为 Phaser 像素场景配置和验收房间镜头。用于单屏�
 
 ## 跟随与演出
 
-在 Scene 的 `create` 用主相机、房间范围和人物脚点初始化控制器，每次物理更新完成后在 `POST_UPDATE` 调一次 `update()`，退出 Scene 时解绑。相机使用居中原点。一个房间只需调用一次 Phaser 的 `startFollow`，重复调用会立即重置滚动位置。参考[林缘接入](../../../src/baseline.ts)。
+在 Scene 的 `create` 用主相机、房间范围和人物脚点初始化控制器，在 `POST_UPDATE` 将本帧的毫秒数传入 `update(false, delta)`，退出 Scene 时解绑。跟随速度以 60 Hz 为基准，按本帧时长折算插值系数。相机使用居中原点。一个房间只需调用一次 Phaser 的 `startFollow`，重复调用会立即重置滚动位置。参考[林缘接入](../../../src/baseline.ts)。
 
 | 分镜意图 | 接法 |
 | --- | --- |

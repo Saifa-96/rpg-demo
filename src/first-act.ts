@@ -213,6 +213,8 @@ export class FirstAct {
     this.pose.setVisible(false)
     this.player.setVisible(true)
     this.cycle.setVisible(this.travel.bikeHere)
+    this.shade(this.player)
+    this.shade(this.cycle)
     this.footprint.setVisible(true)
   }
 
@@ -353,7 +355,6 @@ export class FirstAct {
       this.wheelShadow.setPosition(this.player.x,this.player.y)
       this.pose.setPosition(this.player.x,this.player.y).setDepth(this.player.y)
       this.shade(this.pose)
-      this.shade(this.cycle)
     }
     this.refresh()
   }

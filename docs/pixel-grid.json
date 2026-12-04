@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "name": "林缘内部试玩",
+  "engine": "phaser",
+  "base_resolution": "512x320",
+  "letterbox": "#1a201e",
+  "alpha": "any",
+  "categories": {
+    "traveller": { "size": "33x59" },
+    "bicycle": { "size": "50x37" },
+    "rider_pose": { "size": "96x80" },
+    "road_dog": { "size": "64x48" }
+  },
+  "style": {
+    "perspective": "three-quarter",
+    "mood": "有日光的安静林缘",
+    "notes": "各类别尺寸为一帧的原生画布。受光、接触影与透明度保留素材原值。"
+  },
+  "effects": { "blending": "palette_alpha" }
+}

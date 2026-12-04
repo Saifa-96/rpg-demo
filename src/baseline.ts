@@ -42,6 +42,7 @@ class ForestReview extends Phaser.Scene {
   private direction = new Phaser.Math.Vector2()
   private missing = new Set<string>()
   private shade?: string
+  private shadeSample = new WeakMap<Phaser.GameObjects.Image | Phaser.GameObjects.Sprite, Point>()
 
   private readonly options = new URLSearchParams(location.search)
   private readonly storyMode = this.options.get('camera') !== 'study' && this.options.get('view') !== 'forest'
@@ -189,7 +190,7 @@ class ForestReview extends Phaser.Scene {
         })
       }
     }
-    const updateFrame = () => framing.update()
+    const updateFrame = (_time: number, delta: number) => framing.update(false, delta)
     this.events.on(Phaser.Scenes.Events.POST_UPDATE, updateFrame)
     let lookingAtBike = false
     const handledPresses = new WeakSet<KeyboardEvent>()
@@ -289,8 +290,14 @@ class ForestReview extends Phaser.Scene {
 
   // The ground mask supplies the direct shadow. The upper body receives more sky fill.
   private shadeActor(actor: Phaser.GameObjects.Image | Phaser.GameObjects.Sprite) {
+    if (!actor.visible) return
+    const x = Math.round(actor.x), y = Math.round(actor.y)
+    const last = this.shadeSample.get(actor)
+    if (last?.x === x && last.y === y) return
+    if (last) { last.x = x; last.y = y }
+    else this.shadeSample.set(actor, { x, y })
     const coverage = this.shade
-      ? (this.textures.getPixelAlpha(Math.round(actor.x), Math.round(actor.y), this.shade) ?? 0) / 255
+      ? (this.textures.getPixelAlpha(x, y, this.shade) ?? 0) / 255
       : 0
     const tint = (red: number, green: number, blue: number) => Phaser.Display.Color.GetColor(
       Math.round(255 + (red - 255) * coverage),

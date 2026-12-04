@@ -79,7 +79,7 @@ export class RoomCamera {
     if (snap) this.update(true)
   }
 
-  update(snap = false) {
+  update(snap = false, deltaMs = 1000 / 60) {
     const cam = this.camera
     const next = this.areas.find(area => contains(area.trigger ?? area.bounds, this.selector))
     if (next !== this.candidate) {
@@ -119,7 +119,9 @@ export class RoomCamera {
     this.aim.y = y
     // F_Camera's normal tracking factor, adjusted by current zoom and the active area.
     const speed = this.inCutscene ? this.cutsceneTrackingSpeed : this.trackingSpeed
-    const lerp = Math.min(1, Math.max(0, 0.1 / cam.zoom * speed * (area?.speed ?? 1)))
+    const perFrame = Math.min(1, Math.max(0, 0.1 / cam.zoom * speed * (area?.speed ?? 1)))
+    // Phaser applies lerp once per rendered frame. Keep the authored 60 Hz response.
+    const lerp = 1 - (1 - perFrame) ** (deltaMs / (1000 / 60))
     cam.setLerp(axisLerp(this.travelX, x - cam.midPoint.x, lerp), axisLerp(this.travelY, y - cam.midPoint.y, lerp))
     if (snap) cam.centerOn(x, y)
   }

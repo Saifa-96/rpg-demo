@@ -64,9 +64,18 @@ test('nearby landmarks bias the frame and release it gradually; dialogue and axi
   framing.update()
   assert.equal(cam.target.x, 229.45)
   assert.equal(cam.target.y, 210)
-  assert.deepEqual(cam.lerp, { x: 0, y: 0.1 })
+  assert.equal(cam.lerp.x, 0)
+  assert.ok(Math.abs(cam.lerp.y - 0.1) < 1e-10)
   framing.inCutscene = true
   framing.cutsceneTrackingSpeed = 0.55
   framing.update()
-  assert.deepEqual(cam.lerp, { x: 0, y: 0.1 * 0.55 })
+  assert.equal(cam.lerp.x, 0)
+  assert.ok(Math.abs(cam.lerp.y - 0.1 * 0.55) < 1e-10)
+})
+
+test('a 100 ms camera frame closes the same gap as six 60 Hz frames', () => {
+  const cam = camera()
+  const framing = new RoomCamera(cam, { x: 0, y: 0, width: 1200, height: 400 }, { x: 400, y: 200 })
+  framing.update(false, 100)
+  assert.ok(Math.abs((1 - cam.lerp.x) - 0.9 ** 6) < 1e-10)
 })

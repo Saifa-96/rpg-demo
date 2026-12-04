@@ -32,6 +32,33 @@ pnpm dev
 2. 制作者在 Phaser 中隐藏对白、静音，沿实际入口排练关键段落，按动作截帧。记录演员起止位置、谁先动、玩家何时失去和恢复控制。遇狗段依次看狗占道、骑手停踩减速、狗靠近、狗让路、后轮经过、狗追上。单看走位读不懂时先调路线、节奏或构图，再恢复短喊和声音复跑。
 3. 受光变化按[光照技能](../.agents/skills/pixel-lighting-shadows/SKILL.md)选移灯或穿影对照。制作侧核对动态后，交同版分组图和一张最终全屏给[独立审图员](../.agents/skills/pixel-scene-review/SKILL.md)，依次审物件、摆放和阴影。
 
+### 外部制作技能
+
+下表链接到本机安装所用的版本。Phaser 接口以 `node_modules/phaser/skills/` 中随锁文件安装的版本为准。
+
+| 制作环节 | 在本项目中的用法 |
+| --- | --- |
+| 灰盒与演出接管 | 从游戏里记录目标轮廓完整入镜、玩家交出控制、停踩、停稳四帧。用脚锚和可见轮缘量间距，记录游戏时间，在低帧率下复跑一遍。停车前各帧的行进方向应连续。 [level-design](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/93d39af1870675611f2542b4aa417cd42b2314a0/skills/disciplines/level-design) |
+| 场景与角色读图 | 原生尺寸下检查角色活动带的明暗对比，前景遮挡的起止点，以及车轮和道路两沿的关系。将获批单帧、画布和接地点带入派生帧。Layer 的生成与打包服务需要另行连接账号。 [layer-environments](https://github.com/layerai/skills/tree/663403c3cd6c629d89bc6becf46a731ecd3cf7b0/plugins/layer/skills/layer-environments) · [layer-pixel-art](https://github.com/layerai/skills/tree/663403c3cd6c629d89bc6becf46a731ecd3cf7b0/plugins/layer/skills/layer-pixel-art) |
+| 像素质检 | 按[项目像素规格](pixel-grid.json)检验原生单帧和浏览器实际显示的整数倍画布。分开记录像素网格、透明度、人工读图结论。 [Pixelwright](https://github.com/arden-deq/pixelwright/tree/ff0bd54e4e9eebd0aecdc6f11bd3b50c1a2f62aa/pixelwright) |
+| 新做独立道具 | 如获准以生图起稿，先定目标画布，再去底、缩至原生尺寸、检验透明边角，最后按项目流程转 PIX。已有定稿可以直接走 PNG 检验。 [generating-dot-assets](https://github.com/abagames/agentic-gamedev-skills/tree/212c4533c528dec29b65ace90fa27ed5d184f086/.agents/skills/generating-dot-assets) |
+| 光照回归 | 采用固定机位、控制变量的办法，在 Phaser WebGL 实渲中核对接影。优化采样时逐帧对照同一脚点的遮罩 alpha 和实际材质色，另外记录采样次数。Unity URP 的性能数字只描述作者的测试环境。 [scenario-unity-2d](https://github.com/scenario-labs/skills/tree/90a863e445c8db41c580fd489842c4e905474efe/skills/game-engines/unity/scenario-unity-2d) |
+
+在仓库根目录可用下面的命令复查自行车。将 `out` 指向新的输出目录。检验画面时用同一个 `pixel_game.py` 的 `screen` 子命令，输入浏览器直接截取的 2× 游戏画布 PNG。背包、页脚等网页元素单独检查。窗口小于原生尺寸时，试玩会缩小以显示完整画面。
+
+```sh
+skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+pixel_python="${CODEX_HOME:-$HOME/.codex}/skill-envs/pixelwright/bin/python"
+out=$(mktemp -d)
+"$pixel_python" "$skills_dir/pixelwright/scripts/pixel_game.py" asset \
+  art/vehicles/bicycle/side-mount-left.png --category bicycle \
+  --contract docs/pixel-grid.json --out-dir "$out/bicycle"
+```
+
+本机 Pixelwright 有独立的 Python 环境。其他机器可用 Python 3.12+ 创建虚拟环境并安装该技能的 `requirements.txt`。道具工具调用 ImageMagick 的 `identify` 与 `convert`，本机执行时把 `$CODEX_HOME/skill-envs/dot-assets/bin` 加到该命令的 `PATH`。
+
+本机对 `generating-dot-assets` 的 PNG 检验脚本做了一处兼容修正。ImageMagick 7 的 `%[channels]` 可以返回含空格的 `srgba 4.0`。重新安装上游版本时，给 `identify -format` 的四个字段用 `%w|%h|%[channels]|%k`，并按 `|` 拆分。可用左侧自行车做回归：该图含透明色共 23 色，对它设置 23 色上限应通过，22 色应失败。
+
 ## 三个工具，各管一件事
 
 | 工具 | 在项目里的职责 | 交付物 |

@@ -59,7 +59,7 @@ export class RoadEncounter {
 
   update(dx: number, time: number) {
     if (this.stage === 'waiting' && this.act.travelMode === 'ride' && dx > 0
-      && this.scene.cameras.main.worldView.right >= this.dog.getBounds().right) {
+      && this.restingDogInView()) {
       this.stage = 'approach'
       this.director.play(sequence => this.perform(sequence))
     }
@@ -68,6 +68,14 @@ export class RoadEncounter {
       if (time - this.lastPaw >= 520) this.paw(time)
     }
     if (this.pedalling) this.act.driveForScene(this.pedalling, 0, time)
+  }
+
+  private restingDogInView() {
+    // Union of the four dog-rest silhouettes relative to the (32, 36) foot anchor.
+    const { x, y } = this.dog
+    const view = this.scene.cameras.main.worldView
+    return view.left <= x - 22 && view.right >= x + 17 &&
+      view.top <= y - 21 && view.bottom >= y - 1
   }
 
   private paw(time = this.scene.time.now) {
@@ -93,6 +101,9 @@ export class RoadEncounter {
     // Bring the wheels onto the dog's line while the rider is still pedalling.
     const start = { x: player.x, y: player.y }
     const speed = Math.min(142, Math.max(75, player.body!.velocity.length()))
+    // Arcade has already stepped this frame. Hand the tween a stationary body
+    // before the next physics step can carry the wheels past its first sample.
+    player.body!.reset(start.x, start.y)
     const stopX = this.dog.x - 68
     const brakeX = Phaser.Math.Linear(start.x, stopX, 0.48)
     const rollIn = Phaser.Math.Distance.Between(start.x, start.y, brakeX, laneY)
