@@ -7,7 +7,8 @@
     "dev": "vite --host 127.0.0.1",
     "check": "tsc --noEmit",
     "build": "pnpm check && vite build",
-    "build:demo": "pnpm check && vite build --mode demo"
+    "build:demo": "pnpm check && vite build --mode demo",
+    "build:desktop": "pnpm check && vite build --mode desktop"
   },
   "dependencies": {
     "@rpg/camera": "workspace:*",
@@ -18,6 +19,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "typescript": "5.9.3",
-    "vite": "8.4.0"
+    "vite": "8.4.0",
+    "vite-plugin-singlefile": "2.3.4"
   }
 }

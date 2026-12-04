@@ -12,6 +12,7 @@
     "lint": "biome lint .",
     "check": "pnpm lint && tsc --noEmit && pnpm -r --if-present run check",
     "build:demo": "pnpm --filter @rpg/game build:demo",
+    "build:desktop": "pnpm --filter @rpg/game build:desktop",
     "build": "pnpm --filter @rpg/game build",
     "build:editor": "pnpm --filter @rpg/editor build",
     "assets": "node packages/utils/src/cli.ts"

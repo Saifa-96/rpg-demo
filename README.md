@@ -27,9 +27,12 @@ pnpm dev
 | `pnpm check` | 运行 Biome lint 及根项目、各工作区的 TypeScript 类型检查 |
 | `pnpm test` | 运行试玩、镜头、跨房间及离线素材回归测试 |
 | `pnpm build:demo` | 生成可静态托管的内部试玩，输出到 `dist-demo/` |
+| `pnpm build:desktop` | 生成离线试玩，双击 `dist-desktop/index.html` 即可开始 |
 | `pnpm build` | 生成公开说明页，输出到 `dist/` |
 
 内部试玩使用项目已有的人车素材，以及用于搭建风格基准的《风来之国》环境和角色参考素材。公开构建只包含说明页。[素材目录与来源](art/README.md)
+
+桌面试玩把游戏代码、房间数据、图片和声音打进同一个 HTML。可以把这个文件单独复制到其他目录或电脑，用 Chrome 打开。日常开发仍使用 `pnpm dev` 热更新。后续接入 Electron 时，主进程可通过 `BrowserWindow.loadFile()` 打开同一份产物。
 
 ## 项目目录
 

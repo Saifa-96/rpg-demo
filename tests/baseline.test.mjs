@@ -120,6 +120,18 @@ test('the playable static build includes only runtime art for the forest demo', 
   assert.ok(!files.some(file => /\.(pix|md|py)$/.test(file)))
 })
 
+test('the desktop game packs scripts and runtime assets into one portable HTML file', async t => {
+  const outDir = await mkdtemp(join(tmpdir(), 'forest-desktop-'))
+  t.after(() => rm(outDir, { recursive: true, force: true }))
+  await build({ root: resolve('apps/game'), mode: 'desktop', logLevel: 'silent', build: { outDir } })
+  assert.deepEqual(await readdir(outDir), ['index.html'])
+  const html = await readFile(join(outDir, 'index.html'), 'utf8')
+  assert.ok(!/<script\b[^>]*\ssrc=/i.test(html), 'desktop entry points to an external script')
+  for (const mime of ['image/png', 'application/json', 'audio/']) {
+    assert.ok(html.includes('data:' + mime), 'missing embedded ' + mime)
+  }
+})
+
 test('the editor builds with the shared room renderer and no game runtime', async t => {
   const outDir = await mkdtemp(join(tmpdir(), 'forest-editor-build-'))
   t.after(() => rm(outDir, { recursive: true, force: true }))
