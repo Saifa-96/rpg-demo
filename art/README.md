@@ -12,3 +12,5 @@ Phaser 从这里加载当前版本。房间摆位、裁片、动作和音频按�
 | `concepts/` | 项目设定图。 |
 
 `pnpm dev` 运行试玩，`pnpm build:demo` 生成可独立运行的内部试玩目录 `dist-demo/`。正式发布使用 `pnpm build`。当前内部试玩含原作参考像素，后续按物件替换。审稿截图、对照拼图和原始参考库都不参与运行和打包。
+
+第一幕用 `pnpm assets camp-light` 从房间摆位重建固定日光。光向在 `scenes/forest/camp/daylight.json`，无投影地表、取色后的完整物件和裁口坐标在同目录的 `source/`。输出的 `ground.png`、`shade.png`、`lit-objects` 图集供游戏与编辑器共用，`cast-actors` 图集按动作帧、朝向和脚点供游戏绘制移动影子。在编辑器移动固定物件并保存后，运行同一命令并刷新，即可更新地面和相邻物体上的投影。命令还会在 `local-review/第一幕白模/` 生成可旋转的离线 HTML 和 GLB。

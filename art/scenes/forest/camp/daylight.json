@@ -1,0 +1,5 @@
+{
+  "sun": { "run": 0.48, "drop": 0.49 },
+  "maxGroundAlpha": 133,
+  "castFrame": { "width": 112, "height": 64, "anchorX": 43, "anchorY": 12 }
+}

@@ -3,7 +3,7 @@ import type { Room } from './index'
 
 const root = import.meta.env.ART_GLOB_ROOT + 'scenes/forest/'
 const urls = import.meta.glob<string>([
-  '@art/scenes/forest/*/{scene.json,ground.png,shade.png}',
+  '@art/scenes/forest/*/{scene.json,ground.png,shade.png,lit-objects.json,lit-objects.png}',
   '@art/scenes/forest/props/*.png',
 ], { eager: true, query: '?url', import: 'default' })
 
@@ -16,6 +16,10 @@ function asset(path: string) {
 export function loadForestRoom(scene: Phaser.Scene, id: string, directory: string) {
   const key = 'room-' + id
   const loadImages = (room: Room) => {
+    if (room.litAtlas && !scene.textures.exists(id + '/' + room.litAtlas)) {
+      const path = directory + '/' + room.litAtlas
+      scene.load.atlas(id + '/' + room.litAtlas, asset(path + '.png'), asset(path + '.json'))
+    }
     const names = new Set([room.ground, ...room.props.map(prop => prop.texture)])
     if (room.shade) names.add(room.shade)
     for (const name of names) {

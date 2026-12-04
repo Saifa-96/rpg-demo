@@ -1,3 +1,4 @@
+import { buildCampLight } from "./camp-light/bake.ts";
 import { buildCamp } from "./camp-files.ts";
 import { parseArgs } from "node:util";
 import { resolve, join } from "node:path";
@@ -11,7 +12,7 @@ const root = fileURLToPath(new URL("../../../", import.meta.url));
 const art = join(root, "art"),
   traveller = join(art, "actors/traveller");
 const usage =
-  "png-to-pix <source> <target> [--force] | traveller-pack | traveller-story | roadside [--reference <npc-dir>] | forest-audio | camp-layout <input.json> --out <dir> (generators accept --out <dir>)";
+  "png-to-pix <source> <target> [--force] | traveller-pack | traveller-story | roadside [--reference <npc-dir>] | forest-audio | camp-light [--out <review-dir>] | camp-layout <input.json> --out <dir> (generators accept --out <dir>)";
 try {
   const {
     positionals: [command, ...args],
@@ -39,6 +40,9 @@ try {
         break;
       case "traveller-story":
         buildStory(art, out("actors/traveller/story"));
+        break;
+      case "camp-light":
+        buildCampLight(art, resolve(values.out ?? join(root, "local-review/第一幕白模")));
         break;
       case "forest-audio":
         buildAudio(out("audio/forest"));

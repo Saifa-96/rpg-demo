@@ -1,6 +1,7 @@
 {
   "ground": "ground.png",
   "shade": "shade.png",
+  "litAtlas": "lit-objects",
   "props": [
     {
       "texture": "object-54666b0755e7ce.png",

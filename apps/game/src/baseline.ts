@@ -1,6 +1,9 @@
 import { requiredElement } from './required-element'
 import Phaser from 'phaser'
 import { addForestSound, forestSounds, loadForestAudio, retryForestAudio } from './forest-audio'
+import { attachCampShadows } from './camp-shadows'
+import actorCastImage from '@art/scenes/forest/camp/cast-actors.png?url'
+import actorCastFrames from '@art/scenes/forest/camp/cast-actors.json?url'
 import { artUrl } from './art'
 import { FirstAct, loadAct } from './first-act'
 import { traveller, type Traveller, type Facing } from '@rpg/characters/traveller'
@@ -54,7 +57,10 @@ class ForestReview extends Phaser.Scene {
         loadAct(this)
         loadForestAudio(this)
       }
-      if ((this.world.pending?.destinationRoom ?? this.world.room) === 'camp') loadEncounter(this)
+      if ((this.world.pending?.destinationRoom ?? this.world.room) === 'camp') {
+        loadEncounter(this)
+        if (!this.textures.exists('camp-casts')) this.load.atlas('camp-casts', actorCastImage, actorCastFrames)
+      }
       if (!this.world.pending && this.world.room === 'camp') sparrow.preload(this)
     }
 
@@ -170,6 +176,7 @@ class ForestReview extends Phaser.Scene {
     this.arrows = keyboard.createCursorKeys()
     this.wasd = keyboard.addKeys('W,A,S,D') as typeof this.wasd
     this.events.on(Phaser.Scenes.Events.POST_UPDATE, this.orderPlayer, this)
+    if (roomId === 'camp' && this.shade) attachCampShadows(this, 'camp-casts', this.shade)
     const cleanup = () => {
       this.events.off(Phaser.Scenes.Events.SHUTDOWN, cleanup)
       this.events.off(Phaser.Scenes.Events.DESTROY, cleanup)
