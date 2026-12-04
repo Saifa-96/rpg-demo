@@ -1,0 +1,28 @@
+{
+  "name": "@rpg/characters",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./npc": "./src/npc.ts",
+    "./road-dog": "./src/road-dog.ts",
+    "./strays": "./src/strays.ts",
+    "./sparrow": "./src/sparrow.ts",
+    "./traveller": "./src/traveller.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "phaser": "4.2.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.0"
+  },
+  "dependencies": {
+    "@rpg/state-machine": "workspace:*"
+  }
+}

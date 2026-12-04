@@ -1,0 +1,24 @@
+{
+  "name": "@rpg/scene",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./forest-assets": "./src/forest-assets.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "phaser": "4.2.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.0"
+  },
+  "dependencies": {
+    "@rpg/camera": "workspace:*"
+  }
+}

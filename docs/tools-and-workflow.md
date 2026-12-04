@@ -13,8 +13,8 @@ pnpm dev
 
 打开终端打印的本机地址后，按 Enter 进入第一幕。方向键或 WASD 控制走路和骑车，B 打开随身包，E 在车旁打开侧包，Esc 关闭，F 上下车。镜头以 512 × 320 取景，跟随主角从营地驶入下一间林地。骑近路中央的小狗，移动和包具操作即交给演出；进入新房后可继续骑行或返回。普通对白用 Enter 或空格继续，短喊自动消退。跨房流程与原作研究见[世界、房间和角色控制](./world-and-rooms.md)。单屏美术对照使用 `?view=forest`，2× 切焦试验使用 `?camera=study`。环境采用《风来之国》房间素材。主角加载 `art/actors/traveller/` 下 D「松发」的四向站立和步行图。角色脚下使用从原作 John 平地贴花采出的 1× 影形。松键后，角色朝刚才行走的方向站定。自行车默认显示左侧包，`?bike=right` 显示右侧车图。
 
-- `src/main.ts` 在开发服务器中载入 `src/baseline.ts`。Phaser Loader 读取本机环境清单、地表和各层物件；Arcade Physics 处理脚部移动、场景占地和车轮碰撞。
-- 当前试玩的房间、摆件、动作与声音均在 [art](../art/README.md)。修改主角分镜时，编辑 `art/actors/traveller/story/body-layers.pix` 和记录颈点、时长的 `poses.json`，再运行 `python3 tools/build_traveller_story.py`。
+- `apps/game/src/main.ts` 在开发服务器中载入 `apps/game/src/baseline.ts`。Phaser Loader 读取本机环境清单、地表和各层物件；Arcade Physics 处理脚部移动、场景占地和车轮碰撞。
+- 当前试玩的房间、摆件、动作与声音均在 [art](../art/README.md)。修改主角分镜时，编辑 `art/actors/traveller/story/body-layers.pix` 和记录颈点、时长的 `poses.json`，再运行 `pnpm assets traveller-story`。
 - 用 Finder 打开 `local-review/林缘实景/` 查看历史对照图。当前分组截图和录屏核验在 `local-review/第一幕/遇狗到换房/`。
 - `pnpm build:demo` 构建内部可玩版至 `dist-demo/`，可由静态服务器直接托管。正式发布命令 `pnpm build` 单独生成 `dist/`，保留参考像素的发布边界。
 
@@ -34,7 +34,7 @@ pnpm dev
 
 ### 外部制作技能
 
-下表链接到本机安装所用的版本。Phaser 接口以 `node_modules/phaser/skills/` 中随锁文件安装的版本为准。
+下表链接到本机安装所用的版本。Phaser 接口以 `apps/game/node_modules/phaser/skills/` 中随锁文件安装的版本为准。
 
 | 制作环节 | 在本项目中的用法 |
 | --- | --- |
@@ -44,18 +44,7 @@ pnpm dev
 | 新做独立道具 | 如获准以生图起稿，先定目标画布，再去底、缩至原生尺寸、检验透明边角，最后按项目流程转 PIX。已有定稿可以直接走 PNG 检验。 [generating-dot-assets](https://github.com/abagames/agentic-gamedev-skills/tree/212c4533c528dec29b65ace90fa27ed5d184f086/.agents/skills/generating-dot-assets) |
 | 光照回归 | 采用固定机位、控制变量的办法，在 Phaser WebGL 实渲中核对接影。优化采样时逐帧对照同一脚点的遮罩 alpha 和实际材质色，另外记录采样次数。Unity URP 的性能数字只描述作者的测试环境。 [scenario-unity-2d](https://github.com/scenario-labs/skills/tree/90a863e445c8db41c580fd489842c4e905474efe/skills/game-engines/unity/scenario-unity-2d) |
 
-在仓库根目录可用下面的命令复查自行车。将 `out` 指向新的输出目录。检验画面时用同一个 `pixel_game.py` 的 `screen` 子命令，输入浏览器直接截取的 2× 游戏画布 PNG。背包、页脚等网页元素单独检查。窗口小于原生尺寸时，试玩会缩小以显示完整画面。
-
-```sh
-skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
-pixel_python="${CODEX_HOME:-$HOME/.codex}/skill-envs/pixelwright/bin/python"
-out=$(mktemp -d)
-"$pixel_python" "$skills_dir/pixelwright/scripts/pixel_game.py" asset \
-  art/vehicles/bicycle/side-mount-left.png --category bicycle \
-  --contract docs/pixel-grid.json --out-dir "$out/bicycle"
-```
-
-本机 Pixelwright 有独立的 Python 环境。其他机器可用 Python 3.12+ 创建虚拟环境并安装该技能的 `requirements.txt`。道具工具调用 ImageMagick 的 `identify` 与 `convert`，本机执行时把 `$CODEX_HOME/skill-envs/dot-assets/bin` 加到该命令的 `PATH`。
+仓库内的素材回归统一运行 `pnpm --filter @rpg/utils test`，覆盖角色像素、透明度、动作帧与音效母版。外部技能仅用于专项美术研究。
 
 本机对 `generating-dot-assets` 的 PNG 检验脚本做了一处兼容修正。ImageMagick 7 的 `%[channels]` 可以返回含空格的 `srgba 4.0`。重新安装上游版本时，给 `identify -format` 的四个字段用 `%w|%h|%[channels]|%k`，并按 `|` 拆分。可用左侧自行车做回归：该图含透明色共 23 色，对它设置 23 色上限应通过，22 色应失败。
 
@@ -71,11 +60,11 @@ out=$(mktemp -d)
 
 ### 将已有 PNG 转成可编辑的 PIX
 
-在装有 Python 3 和 Pillow（`python3 -m pip install Pillow`）的环境中，从仓库根目录运行。前两行分别演示转换单张图片和按原目录结构批量转换。第三行用 Pixel-DSL CLI 将修改后的源稿编译回原尺寸 PNG。
+在仓库根目录执行 `pnpm install --frozen-lockfile` 后运行。前两行分别演示转换单张图片和按原目录结构批量转换。第三行用 Pixel-DSL CLI 将修改后的源稿编译回原尺寸 PNG。
 
 ```sh
-python3 tools/png_to_pix.py sprite.png sprite.pix
-python3 tools/png_to_pix.py frames/ editable-frames/
+pnpm assets png-to-pix sprite.png sprite.pix
+pnpm assets png-to-pix frames/ editable-frames/
 pixel-dsl build sprite.pix -o edited.png --scale 1
 ```
 

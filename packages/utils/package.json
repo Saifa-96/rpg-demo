@@ -1,0 +1,25 @@
+{
+  "name": "@rpg/utils",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./camp-layout": "./src/camp-layout.ts",
+    "./png-to-pix": "./src/png-to-pix.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "assets": "node src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/pngjs": "6.0.5",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@pixel-dsl/core": "0.1.1",
+    "pngjs": "7.0.0",
+    "random-js": "2.1.0"
+  }
+}

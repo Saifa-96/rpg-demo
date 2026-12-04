@@ -4,7 +4,7 @@
 
 ## 本地试玩
 
-项目使用 pnpm 12.23.0，现有部署使用 Node.js 26。在仓库根目录运行：
+项目使用 pnpm 12.23.0 原生 workspace，现有部署使用 Node.js 26。在仓库根目录运行：
 
 ```sh
 pnpm install --frozen-lockfile
@@ -21,8 +21,11 @@ pnpm dev
 
 | 命令 | 用途 |
 | --- | --- |
-| `pnpm check` | 检查 TypeScript 类型 |
-| `pnpm test` | 运行试玩、镜头、背包和跨房间测试 |
+| `pnpm dev:editor` | 在本地启动房间预览，默认端口 5174 |
+| `pnpm build:editor` | 单独构建场景工作台至 `apps/editor/dist/` |
+| `pnpm lint` | 用 Biome 检查源码和配置 |
+| `pnpm check` | 运行 Biome lint 及根项目、各工作区的 TypeScript 类型检查 |
+| `pnpm test` | 运行试玩、镜头、跨房间及离线素材回归测试 |
 | `pnpm build:demo` | 生成可静态托管的内部试玩，输出到 `dist-demo/` |
 | `pnpm build` | 生成公开说明页，输出到 `dist/` |
 
@@ -30,6 +33,13 @@ pnpm dev
 
 ## 项目目录
 
-- `src/` 存放 Phaser 场景、角色控制、镜头、背包和演出逻辑。房间切换时的控制权和镜头交接见[世界与房间](docs/world-and-rooms.md)。
+- `apps/editor/` 是独立的场景工作台，运行 `pnpm dev:editor` 可以切换查看三个林缘房间。
+- [角色库](packages/characters/README.md)提供主角、小狗、野狗和麻雀的按需预载、实例创建与动作控制。
+- [`packages/utils/`](packages/utils/README.md) 是 Node/TypeScript 离线素材工具，根目录运行 `pnpm assets --help`。
+- [`packages/camera/`](packages/camera/README.md) 为游戏和编辑器提供房间跟随、限位、切焦与分区构图。
+- `packages/state-machine/` 使用 XState v5 执行角色状态转移。同类角色共用一份定义，各实例持有自己的状态快照。
+- `packages/scene/` 提供游戏与编辑器共用的房间类型、素材加载和摆件绘制。两个应用均通过 `workspace:*` 引用它。
+- `apps/game/` 存放 Phaser 场景、角色控制、镜头、背包和演出逻辑。房间切换时的控制权和镜头交接见[世界与房间](docs/world-and-rooms.md)。
 - `art/` 存放项目实际使用的素材、房间数据和可编辑母版。根目录的 `local-review/` 是本地调研与审稿区，`.local-references/` 是只读原始参考库，两者均由 Git 忽略。
+- 游戏、编辑器和共享包用 `@art/` 导入素材。例如 `import rest from '@art/actors/roadside/dog-rest.png?url'`。别名统一在根目录的 `tsconfig.json` 定义。
 - `docs/` 和 `.agents/skills/` 记录制作流程及场景审核方法。参与制作前可阅读[项目约定](AGENTS.md)、[制作工作流](docs/tools-and-workflow.md)和[Phaser 使用说明](docs/phaser-workflow.md)。

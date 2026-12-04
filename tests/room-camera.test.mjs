@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { RoomCamera } from '../src/room-camera.ts'
+import { RoomCamera } from '../packages/camera/src/index.ts'
 
 // Observe the world-space center handed to Phaser before it interpolates and renders.
 function camera() {

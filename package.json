@@ -2,13 +2,19 @@
   "name": "rpg-demo",
   "version": "1.0.0",
   "private": true,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "check": "tsc --noEmit",
-    "build:demo": "pnpm check && vite build --mode demo --outDir dist-demo",
-    "build": "pnpm check && vite build"
+    "dev": "pnpm --filter @rpg/game dev",
+    "dev:editor": "pnpm --filter @rpg/editor dev",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs && pnpm --filter @rpg/utils test",
+    "lint": "biome lint .",
+    "check": "pnpm lint && tsc --noEmit && pnpm -r --if-present run check",
+    "build:demo": "pnpm --filter @rpg/game build:demo",
+    "build": "pnpm --filter @rpg/game build",
+    "build:editor": "pnpm --filter @rpg/editor build",
+    "assets": "node packages/utils/src/cli.ts"
   },
   "keywords": [],
   "author": "",
@@ -22,10 +28,9 @@
   },
   "packageManager": "pnpm@12.23.0",
   "type": "module",
-  "dependencies": {
-    "phaser": "4.2.1"
-  },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "26.6.11",
     "typescript": "5.9.3",
     "vite": "8.4.0"
   }

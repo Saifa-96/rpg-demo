@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { onParkingShoulder, TravelBags } from '../src/travel-bags.ts'
+import { runnerImport } from 'vite'
+
+const { module: { onParkingShoulder, TravelBags } } = await runnerImport('./apps/game/src/travel-bags.ts', { resolve: { tsconfigPaths: true } })
 
 test('bags retain contents with their owner and heavy tools stay on the bike', () => {
   const bags = new TravelBags()

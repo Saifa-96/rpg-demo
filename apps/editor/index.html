@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>林缘 · 场景工作台</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #18211d; color: #ece6d3; }
+    body { margin: 0; }
+    main { max-width: 1024px; margin: 4vh auto; padding: 0 16px; }
+    header, footer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    header { justify-content: space-between; margin-bottom: 12px; }
+    h1 { margin: 0; font: 600 24px "Songti SC", serif; }
+    label { display: inline-flex; align-items: center; gap: 8px; }
+    select { padding: 5px 12px; font: inherit; }
+    #field { width: min(100%, 512px); aspect-ratio: 8 / 5; margin: 0 auto; background: #242d29; }
+    @media (min-width: 1056px) and (min-height: 790px) { #field { width: 1024px; } }
+    canvas { display: block; image-rendering: pixelated; }
+    footer { margin-top: 12px; color: #bfc8ba; }
+    input { accent-color: #bdd78d; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>林缘 · 场景工作台</h1>
+      <label>房间 <select id="room" disabled>
+        <option value="camp">林缘营地</option>
+        <option value="west-entry">西侧入口</option>
+        <option value="clearing">林间空地</option>
+      </select></label>
+    </header>
+    <div id="field" aria-label="房间预览"></div>
+    <footer>
+      <label>横向取景 <input type="range" id="pan" min="0" max="0" value="0" disabled></label>
+      <output id="status" aria-live="polite">正在载入房间…</output>
+    </footer>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

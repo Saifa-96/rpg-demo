@@ -1,0 +1,20 @@
+{
+  "name": "@rpg/editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5174",
+    "check": "tsc --noEmit",
+    "build": "pnpm check && vite build"
+  },
+  "dependencies": {
+    "@rpg/camera": "workspace:*",
+    "@rpg/scene": "workspace:*",
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "8.4.0"
+  }
+}

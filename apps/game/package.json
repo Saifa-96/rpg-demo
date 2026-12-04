@@ -1,0 +1,23 @@
+{
+  "name": "@rpg/game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "pnpm check && vite build",
+    "build:demo": "pnpm check && vite build --mode demo"
+  },
+  "dependencies": {
+    "@rpg/camera": "workspace:*",
+    "@rpg/characters": "workspace:*",
+    "@rpg/scene": "workspace:*",
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "5.9.3",
+    "vite": "8.4.0"
+  }
+}

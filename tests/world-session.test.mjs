@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { TravelBags } from '../src/travel-bags.ts'
-import { WorldSession } from '../src/world-session.ts'
+import { runnerImport } from 'vite'
+
+const { module: { TravelBags } } = await runnerImport('./apps/game/src/travel-bags.ts', { resolve: { tsconfigPaths: true } })
+const { module: { WorldSession } } = await runnerImport('./apps/game/src/world-session.ts', { resolve: { tsconfigPaths: true } })
 
 test('manual gates span the lane, require outward motion and reject crossings outside the sensor', () => {
   const world = new WorldSession(new TravelBags())

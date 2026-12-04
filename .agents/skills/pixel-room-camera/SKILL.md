@@ -5,7 +5,7 @@ description: 为 Phaser 像素场景配置和验收房间镜头。用于单屏�
 
 # 房间镜头
 
-复用项目的 [RoomCamera](../../../src/room-camera.ts)。它将《风来之国》安装版 CameraFocus.lua 的选区、取景和限位行为移植到 Phaser 的二维世界坐标中。对应原脚本第 46–60、124–193、275–298、770–977 行。引擎接口以锁定版的 [Phaser 相机技能](../../../node_modules/phaser/skills/cameras/SKILL.md) 为准。
+复用项目的 [RoomCamera](../../../packages/camera/src/index.ts)。它将《风来之国》安装版 CameraFocus.lua 的选区、取景和限位行为移植到 Phaser 的二维世界坐标中。对应原脚本第 46–60、124–193、275–298、770–977 行。引擎接口以锁定版的 [Phaser 相机技能](../../../apps/game/node_modules/phaser/skills/cameras/SKILL.md) 为准。
 
 ## 给房间定取景范围
 
@@ -16,7 +16,7 @@ description: 为 Phaser 像素场景配置和验收房间镜头。用于单屏�
 
 ## 跟随与演出
 
-在 Scene 的 `create` 用主相机、房间范围和人物脚点初始化控制器，在 `POST_UPDATE` 将本帧的毫秒数传入 `update(false, delta)`，退出 Scene 时解绑。跟随速度以 60 Hz 为基准，按本帧时长折算插值系数。相机使用居中原点。一个房间只需调用一次 Phaser 的 `startFollow`，重复调用会立即重置滚动位置。参考[林缘接入](../../../src/baseline.ts)。
+在 Scene 的 `create` 用主相机、房间范围和人物脚点初始化控制器，在 `POST_UPDATE` 将本帧的毫秒数传入 `update(false, delta)`，退出 Scene 时解绑。跟随速度以 60 Hz 为基准，按本帧时长折算插值系数。相机使用居中原点。一个房间只需调用一次 Phaser 的 `startFollow`，重复调用会立即重置滚动位置。参考[林缘接入](../../../apps/game/src/baseline.ts)。
 
 | 分镜意图 | 接法 |
 | --- | --- |

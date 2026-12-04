@@ -1,0 +1,5 @@
+export { defineNpc, type NpcDefinition } from './npc'
+export { roadDog, type RoadDog } from './road-dog'
+export { slateStray, umberStray } from './strays'
+export { sparrow } from './sparrow'
+export { traveller, type Traveller, type Facing, type Pose } from './traveller'

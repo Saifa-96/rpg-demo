@@ -10,8 +10,8 @@ for (const mode of ['production', 'development']) {
   test(`the ${mode} build excludes the reference scene and its artwork`, async t => {
     const outDir = await mkdtemp(join(tmpdir(), 'forest-review-build-'))
     t.after(() => rm(outDir, { recursive: true, force: true }))
-    const { output } = await build({ mode, logLevel: 'silent', build: { outDir } })
-    const privateSource = /\.local-references\/|local-review\/|\/src\/baseline\.ts|\/node_modules\/phaser\//
+    const { output } = await build({ root: resolve('apps/game'), mode, logLevel: 'silent', build: { outDir } })
+    const privateSource = /\.local-references\/|local-review\/|\/apps\/editor\/|\/src\/baseline\.ts|\/node_modules\/phaser\//
     const chunks = output.filter(file => file.type === 'chunk')
     assert.ok(chunks.some(chunk => chunk.isEntry))
     for (const chunk of chunks) {
@@ -103,11 +103,12 @@ test('traveller movement clips fit the D sprite sheet and foot anchor', async ()
 test('the playable static build includes only runtime art for the forest demo', async t => {
   const outDir = await mkdtemp(join(tmpdir(), 'forest-demo-'))
   t.after(() => rm(outDir, { recursive: true, force: true }))
-  const { output } = await build({ mode: 'demo', logLevel: 'silent', build: { outDir } })
+  const { output } = await build({ root: resolve('apps/game'), mode: 'demo', logLevel: 'silent', build: { outDir } })
   const chunks = output.filter(file => file.type === 'chunk')
   assert.ok(chunks.some(chunk => chunk.moduleIds.some(id => id.endsWith('/src/baseline.ts'))))
+  assert.ok(chunks.some(chunk => chunk.moduleIds.some(id => id.endsWith('/packages/camera/src/index.ts'))))
   for (const chunk of chunks) {
-    for (const id of chunk.moduleIds) assert.doesNotMatch(id, /local-review\/|\.local-references\/|\/concepts\/|\/design\//)
+    for (const id of chunk.moduleIds) assert.doesNotMatch(id, /local-review\/|\.local-references\/|\/apps\/editor\/|\/concepts\/|\/design\//)
   }
   const files = await readdir(outDir, { recursive: true })
   assert.equal(files.filter(file => /(?:^|\/)scene-[\w-]+\.json$/.test(file)).length, 3)
@@ -117,4 +118,14 @@ test('the playable static build includes only runtime art for the forest demo', 
   assert.deepEqual(audioNames('.wav'), audioNames('.m4a'))
   assert.ok(files.some(file => /(?:^|\/)ride-right-.*\.png$/.test(file)))
   assert.ok(!files.some(file => /\.(pix|md|py)$/.test(file)))
+})
+
+test('the editor builds with the shared room renderer and no game runtime', async t => {
+  const outDir = await mkdtemp(join(tmpdir(), 'forest-editor-build-'))
+  t.after(() => rm(outDir, { recursive: true, force: true }))
+  const { output } = await build({ root: resolve('apps/editor'), logLevel: 'silent', build: { outDir } })
+  const modules = output.filter(file => file.type === 'chunk').flatMap(chunk => chunk.moduleIds)
+  assert.ok(modules.some(id => id.endsWith('/packages/scene/src/index.ts')))
+  assert.ok(modules.some(id => id.endsWith('/packages/camera/src/index.ts')))
+  for (const id of modules) assert.doesNotMatch(id, /\/apps\/game\/|\/art\/(actors|audio|vehicles)\//)
 })
