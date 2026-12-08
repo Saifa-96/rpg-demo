@@ -212,7 +212,42 @@ export function relief(im: Raster, ax: number, ay: number, thickness: number, st
   return out;
 }
 
+/** The fallen fork lies across the shoulder. Its image rows include ground
+ * depth as well as elevation. Preserve each opaque run on the tilted surface. */
+function fallenBranch(im: Raster, ax: number, ay: number): Surface {
+  const surface: Surface = [];
+  const point = (x: number, y: number): Vertex => {
+    const height = Math.max(0, ay - y) * 0.25;
+    return [x - ax, height, y - ay + height];
+  };
+  for (let y = 0; y < im.height; y++) {
+    let x = 0;
+    while (x < im.width) {
+      const left = x;
+      while (x < im.width && (im.get(x, y) & 255) >= 128) x++;
+      if (x > left)
+        quad(surface, point(left, y), point(x, y), point(x, y + 1), point(left, y + 1));
+      x++;
+    }
+  }
+  return surface;
+}
+
+/** The dark backing inside the tower's bottom grille is opaque in the colour
+ * atlas. Keep its crossed wires and feet in the caster, with open cells. */
+function tower(im: Raster, ax: number, ay: number): Surface {
+  const grilleTop = 135;
+  const upper = relief(im.crop(0, 0, im.width, grilleTop), ax, ay, 4, 2);
+  const grille = im.crop(0, grilleTop, im.width, im.height - grilleTop);
+  for (let y = 0; y < grille.height - 1; y++)
+    for (let x = 8; x <= 18; x++)
+      if (grille.get(x, y) === 0x3a1f5dff) grille.set(x, y, 0);
+  return upper.concat(relief(grille, ax, ay - grilleTop, 0.65));
+}
+
 export function propSurface(name: string, im: Raster, ax: number, ay: number): Surface {
+  if (name === "LogB") return fallenBranch(im, ax, ay);
+  if (name === "IronTower") return tower(im, ax, ay);
   if (name.startsWith("OB_BigTree_A")) return tallTree(im, ay);
   if (name.includes("TruckWhole")) return truck(im, ax, ay);
   if (/^OB_Tree_(Green|DryYellow|Little)/.test(name)) return pine(im, ax, ay);
