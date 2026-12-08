@@ -40,10 +40,18 @@ export function buildCampLight(art: string, review: string) {
   }
   const light = buffer(w * 2, h * 2);
   for (const [id, m] of statics.entries()) project(light, m, id, sun.run, sun.drop, 2);
-  function sample(x: number, y: number, height: number, skip: number) {
+  // A receiver can occupy the first depth layer while another caster still
+  // blocks sunlight above the visible pixel. Keep the next distinct caster.
+  const behind = buffer(light.width, light.height);
+  for (const [id, model] of statics.entries())
+    project(behind, model, id, sun.run, sun.drop, 2, false, light.owners);
+  function sample(x: number, y: number, height: number, skip: number, useBehind = false) {
     const sx = Math.floor((x + height * sun.run) * 2),
       sy = Math.floor((y + height * (1 + sun.drop)) * 2);
-    const centre = light.heights[sy * light.width + sx];
+    const centreIndex = sy * light.width + sx;
+    const centre = useBehind && light.owners[centreIndex] === skip
+      ? behind.heights[centreIndex]
+      : light.heights[centreIndex];
     const spread = Number.isFinite(centre)
       ? Math.min(4, 1 + Math.floor((centre - height) / 65))
       : 2;
@@ -54,7 +62,8 @@ export function buildCampLight(art: string, review: string) {
           py = sy + j * spread;
         if (px < 0 || py < 0 || px >= light.width || py >= light.height) continue;
         const k = py * light.width + px;
-        if (light.owners[k] !== skip && light.heights[k] > height - 0.1) hits++;
+        const layer = useBehind && light.owners[k] === skip ? behind : light;
+        if (layer.owners[k] !== skip && layer.heights[k] > height - 0.1) hits++;
       }
     return hits / 9;
   }
@@ -80,6 +89,7 @@ export function buildCampLight(art: string, review: string) {
     const master = colours.get(p.texture);
     if (!master) throw Error("Missing colour master " + p.texture);
     const sprite = master.crop(left, top, right - left, bottom - top);
+    const useBehind = p.name === "Bush.B" || p.name === "StoneA.D";
     const camera = buffer(sprite.width, sprite.height);
     project(camera, { ...statics[id], x: p.anchorX, y: p.anchorY }, id, 0, -1);
     for (let y = 0; y < sprite.height; y++)
@@ -89,7 +99,7 @@ export function buildCampLight(art: string, review: string) {
         const elevation = Number.isFinite(camera.heights[k])
           ? camera.heights[k]
           : Math.max(0, p.anchorY - y);
-        const a = 0.4 * sample(p.x - p.anchorX + x, p.y - p.anchorY + y, elevation, id);
+        const a = 0.4 * sample(p.x - p.anchorX + x, p.y - p.anchorY + y, elevation, id, useBehind);
         for (let c = 0; c < 3; c++)
           sprite.data[k * 4 + c] = Math.round(
             sprite.data[k * 4 + c] * (1 - a * (1 - filter[c] / 255)),

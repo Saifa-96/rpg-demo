@@ -245,7 +245,28 @@ function tower(im: Raster, ax: number, ay: number): Surface {
   return upper.concat(relief(grille, ax, ay - grilleTop, 0.65));
 }
 
+/** StoneA.D is assembled from a level cap spanning 12 depth pixels and
+ * a vertical front quad. The first opaque row of the front UV at each
+ * column assigns the three rows where the source quads overlap. */
+function stoneAD(im: Raster, ax: number, ay: number): Surface {
+  const frontRow = [12, 11, 10, 9, 9, 9, 10, 10, 10, 11, 12, 12, 12, 12, 11, 10, 10, 10, 10, 10, 10, 10, 9, 9];
+  const out: Surface = [];
+  for (let x = 0; x < im.width; x++) {
+    for (let y = 0; y < im.height; y++) {
+      if ((im.get(x, y) & 255) < 128) continue;
+      const cap = y < frontRow[x];
+      const point = (u: number, v: number): Vertex => {
+        const height = cap ? ay - 12 : Math.max(0, ay - v);
+        return [u - ax, height, v - ay + height];
+      };
+      quad(out, point(x, y), point(x + 1, y), point(x + 1, y + 1), point(x, y + 1));
+    }
+  }
+  return out;
+}
+
 export function propSurface(name: string, im: Raster, ax: number, ay: number): Surface {
+  if (name === "StoneA.D") return stoneAD(im, ax, ay);
   if (name === "LogB") return fallenBranch(im, ax, ay);
   if (name === "IronTower") return tower(im, ax, ay);
   if (name.startsWith("OB_BigTree_A")) return tallTree(im, ay);
@@ -284,6 +305,7 @@ export function project(
   drop: number,
   scale = 1,
   flip = false,
+  excludeOwners?: Int32Array,
 ) {
   const vertices = model.surface;
   for (let i = 0; i < vertices.length; i += 3) {
@@ -311,7 +333,7 @@ export function project(
         if (u < 0 || v < 0 || u + v > 1) continue;
         const h = a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]),
           k = y * target.width + x;
-        if (h > target.heights[k]) {
+        if (excludeOwners?.[k] !== owner && h > target.heights[k]) {
           target.heights[k] = h;
           target.owners[k] = owner;
         }
